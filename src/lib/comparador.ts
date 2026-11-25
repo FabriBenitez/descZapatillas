@@ -386,3 +386,82 @@ export function calcularProductosSimilares(
     .slice(0, cantidad)
     .map((resultado) => resultado.producto);
 }
+
+const PALABRAS_RUIDO_MODELO = new Set([
+  "zapatillas",
+  "zapatilla",
+  "botines",
+  "botin",
+  "running",
+  "hombre",
+  "mujer",
+  "unisex",
+  "deportivas",
+  "urbanas",
+  "calzado",
+  "moda",
+  "lifestyle",
+  "nino",
+  "nina",
+  "kids",
+  "infantil",
+  "joven",
+  "de",
+  "para",
+  "con",
+  "en",
+]);
+
+function extraerTokensModelo(nombre: string, marca: string): Set<string> {
+  const limpio = normalizarTexto(nombre);
+  const marcaLimpia = normalizarTexto(marca);
+  const tokens = limpio
+    .split(" ")
+    .filter(
+      (w) =>
+        w.length >= 2 &&
+        !PALABRAS_RUIDO_MODELO.has(w) &&
+        !marcaLimpia.split(" ").includes(w),
+    );
+  return new Set(tokens);
+}
+
+export function obtenerMismoModeloEnOtrasTiendas(
+  productoBase: Producto,
+  productos: Producto[],
+): Producto[] {
+  if (!productoBase?.name || !productoBase?.brand) return [];
+
+  const tokensBase = extraerTokensModelo(productoBase.name, productoBase.brand);
+  if (tokensBase.size < 2) return [];
+
+  const marcaBaseNorm = normalizarMarca(productoBase.brand, productoBase.name);
+
+  const candidatos = productos.filter((p) => {
+    if (p.id === productoBase.id) return false;
+    if (p.storeName === productoBase.storeName) return false;
+    if (normalizarMarca(p.brand || "", p.name) !== marcaBaseNorm) return false;
+
+    const pTokens = extraerTokensModelo(p.name, p.brand);
+    let coincidencia = 0;
+    for (const token of tokensBase) {
+      if (pTokens.has(token)) coincidencia++;
+    }
+
+    return (
+      coincidencia >= Math.min(tokensBase.size, Math.max(2, tokensBase.size - 1))
+    );
+  });
+
+  // Agrupar por tienda para quedarnos con el mejor precio de cada tienda competidora
+  const mejorPorTienda = new Map<string, Producto>();
+  for (const c of candidatos) {
+    const actual = mejorPorTienda.get(c.storeName);
+    if (!actual || c.price < actual.price) {
+      mejorPorTienda.set(c.storeName, c);
+    }
+  }
+
+  // Ordenar por precio ascendente (el más barato primero)
+  return Array.from(mejorPorTienda.values()).sort((a, b) => a.price - b.price);
+}

@@ -133,7 +133,11 @@ export function ProductCard({
         {/* Fila de Talles */}
         <div className="pt-1 border-t border-dashed border-black/10 flex items-center justify-between text-[10px] sm:text-[11px] font-medium text-black/60 min-w-0">
           <span className="shrink-0 font-black text-black/40 mr-1 uppercase text-[9px]">Talles:</span>
-          {producto.sizes && producto.sizes.length > 0 ? (
+          {producto.sizes && producto.sizes.length === 1 ? (
+            <span className="bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-tight">
+              ⚠️ Último: T. {producto.sizes[0]}
+            </span>
+          ) : producto.sizes && producto.sizes.length > 1 ? (
             <span className="font-bold text-black/80 truncate tabular-nums">
               {producto.sizes.slice(0, 4).join(", ")}
               {producto.sizes.length > 4 ? ` (+${producto.sizes.length - 4})` : ""}

@@ -6,13 +6,24 @@ async function main() {
   const t0 = performance.now();
   const productos = await obtenerProductosSinHistorial();
 
-  // Eliminar propiedades internas que no se usan en la UI del comparador para reducir el peso del JSON
-  const catalogoCompacto = productos.map((p) => {
-    const copia = { ...p } as Record<string, unknown>;
-    delete copia.normalizedName;
-    delete copia.priceHistory;
-    return copia;
-  });
+  // Podar propiedades redundantes o no usadas en la grilla del comparador para reducir drásticamente el peso del JSON en conexiones móviles
+  const catalogoCompacto = productos.map((p) => ({
+    id: p.id,
+    name: p.name,
+    brand: p.brand,
+    category: p.category,
+    storeName: p.storeName,
+    price: p.price,
+    listPrice: p.listPrice,
+    discount: p.discount,
+    imageUrl: p.imageUrl,
+    productUrl: p.productUrl,
+    sizes: p.sizes,
+    gender: p.gender,
+    color: p.color,
+    freeShipping: p.freeShipping,
+    updatedAt: p.updatedAt,
+  }));
 
   const publicDir = path.join(process.cwd(), "public");
   await fs.mkdir(publicDir, { recursive: true });

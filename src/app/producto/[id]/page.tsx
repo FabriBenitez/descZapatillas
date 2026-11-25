@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ComparativaTiendas } from "@/components/ComparativaTiendas";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PriceHistory } from "@/components/PriceHistory";
 import { ProductDetail } from "@/components/ProductDetail";
 import { SimilarProducts } from "@/components/SimilarProducts";
-import { calcularProductosSimilares } from "@/lib/comparador";
+import {
+  calcularProductosSimilares,
+  obtenerMismoModeloEnOtrasTiendas,
+} from "@/lib/comparador";
 import { obtenerProductoPorId, obtenerProductosSinHistorial } from "@/lib/productos";
 
 interface ProductoPageProps {
@@ -60,7 +64,15 @@ export default async function ProductoPage({ params }: ProductoPageProps) {
   }
 
   const productos = await obtenerProductosSinHistorial();
-  const productosSimilares = calcularProductosSimilares(productoBase, productos, 4);
+  const mismoModeloEnOtrasTiendas = obtenerMismoModeloEnOtrasTiendas(
+    productoBase,
+    productos,
+  );
+  const productosSimilares = calcularProductosSimilares(
+    productoBase,
+    productos,
+    4,
+  );
 
   return (
     <>
@@ -83,6 +95,10 @@ export default async function ProductoPage({ params }: ProductoPageProps) {
             </div>
 
             <ProductDetail producto={productoBase} />
+            <ComparativaTiendas
+              productoActual={productoBase}
+              ofertasTiendas={mismoModeloEnOtrasTiendas}
+            />
             <PriceHistory producto={productoBase} />
             
             {productosSimilares.length > 0 && (

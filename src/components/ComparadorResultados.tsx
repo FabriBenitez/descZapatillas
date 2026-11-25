@@ -164,6 +164,11 @@ export function ComparadorResultados({
         genero: urlGenero ?? "",
       });
     } else {
+      let tallePreferido = "";
+      try {
+        tallePreferido = localStorage.getItem("pisando_talle_preferido") || "";
+      } catch {}
+
       const savedState = sessionStorage.getItem("comparadorState");
       if (savedState) {
         try {
@@ -173,13 +178,21 @@ export function ComparadorResultados({
             sessionStorage.removeItem("comparadorState");
           } else {
             if (parsed.ordenSeleccionado) setOrdenSeleccionado(parsed.ordenSeleccionado);
-            if (parsed.filtros) setFiltros({ ...filtrosIniciales, ...parsed.filtros });
+            if (parsed.filtros) {
+              setFiltros({
+                ...filtrosIniciales,
+                ...parsed.filtros,
+                talle: parsed.filtros.talle || tallePreferido || "",
+              });
+            }
             if (parsed.vistaResultados) setVistaResultados(parsed.vistaResultados);
           }
         } catch (e) {
           console.error("Error restaurando estado", e);
           sessionStorage.removeItem("comparadorState");
         }
+      } else if (tallePreferido) {
+        setFiltros((prev) => ({ ...prev, talle: tallePreferido }));
       }
     }
 
@@ -220,6 +233,16 @@ export function ComparadorResultados({
     nombre: keyof FiltrosProductos,
     valor: string | boolean,
   ) {
+    if (nombre === "talle") {
+      try {
+        if (valor) {
+          localStorage.setItem("pisando_talle_preferido", String(valor));
+        } else {
+          localStorage.removeItem("pisando_talle_preferido");
+        }
+      } catch {}
+    }
+
     setEstaActualizando(true);
     startTransition(() => {
       setFiltros((estadoActual) => ({
