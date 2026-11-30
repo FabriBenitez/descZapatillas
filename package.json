@@ -13,7 +13,9 @@
     "scrape:grid": "tsx src/scripts/scrape-all.ts --tienda=grid",
     "scrape:dexter": "tsx src/scripts/scrape-all.ts --tienda=dexter",
     "scrape:moov": "tsx src/scripts/scrape-all.ts --tienda=moov",
-    "enrich:sizes": "tsx src/scripts/enriquecer-talles-db.ts"
+    "enrich:sizes": "tsx src/scripts/enriquecer-talles-db.ts",
+    "audit": "tsx src/scripts/auditor-runner.ts",
+    "audit:daemon": "tsx src/scripts/auditor-runner.ts --daemon"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.9",

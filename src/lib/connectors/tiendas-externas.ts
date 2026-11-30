@@ -14,7 +14,7 @@ type PlataformaTienda =
   | "adidas"
   | "puma";
 
-interface ConfiguracionTienda {
+export interface ConfiguracionTienda {
   slug: string;
   nombre: string;
   baseUrl: string;
