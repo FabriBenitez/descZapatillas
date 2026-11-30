@@ -13,11 +13,11 @@ import { normalizarMarca, normalizarTallesArray, normalizarTalleUnico, normaliza
 // =============================================
 const TODAS_LAS_BUSQUEDAS = [
   // Generales primero para que los catálogos de ofertas (Solo Deportes, OpenSports, etc.) ingresen completos
-  { query: "zapatillas", paginas: 40 },
-  { query: "calzado", paginas: 35 },
-  { query: "sale", paginas: 30 },
-  { query: "outlet", paginas: 25 },
-  { query: "botines", paginas: 20 },
+  { query: "zapatillas", paginas: 70 },
+  { query: "calzado", paginas: 50 },
+  { query: "sale", paginas: 35 },
+  { query: "outlet", paginas: 30 },
+  { query: "botines", paginas: 25 },
   // Fragmentación por marcas para traer el 100% del catálogo sin censura
   { query: "nike", paginas: 25 },
   { query: "adidas", paginas: 25 },

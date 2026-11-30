@@ -128998,54 +128998,6 @@
     "size": "34.5"
   },
   {
-    "id": "tripstore-182544",
-    "name": "Conjunto Adidas Originals Twill Kids",
-    "normalizedName": "conjunto adidas originals twill kids",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "gender": "Niños",
-    "color": "Varios",
-    "price": 71999,
-    "listPrice": 89999,
-    "discount": 20,
-    "imageUrl": "https://www.tripstore.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/J/Y/JY2750_0.jpg",
-    "productUrl": "https://www.tripstore.com.ar/conjunto-adidas-originals-twill-kids-jy2750.html",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 67999,
-    "storeSlug": "tripstore",
-    "storeName": "Trip Store",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-09-06T23:05:25.588Z",
-        "precio": 71999,
-        "precioAnterior": 89999,
-        "descuento": 20
-      },
-      {
-        "fecha": "2026-11-03T23:00:22.019Z",
-        "precio": 67999,
-        "precioAnterior": 89999,
-        "descuento": 24
-      },
-      {
-        "fecha": "2026-11-10T14:31:20.770Z",
-        "precio": 71999,
-        "precioAnterior": 89999,
-        "descuento": 20
-      }
-    ],
-    "sizes": [
-      "35",
-      "37"
-    ],
-    "subcategory": null,
-    "size": "35"
-  },
-  {
     "id": "stockcenter-TO26801",
     "name": "Zapatillas Topper Rug Infantil",
     "normalizedName": "zapatillas topper rug infantil",
@@ -227001,41 +226953,6 @@
     "subcategory": null
   },
   {
-    "id": "sportline-2069762",
-    "name": "Conjunto Topper Deportivo Gd Niño",
-    "normalizedName": "conjunto topper deportivo gd nino",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Niños",
-    "color": "Negro",
-    "sizes": [
-      "42"
-    ],
-    "price": 43199,
-    "listPrice": 71999,
-    "discount": 40,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050961/801476000163782_1.jpg.jpg?v=639234850747730000",
-    "productUrl": "https://www.sportline.com.ar/deportivo-gd-801476000163782/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 43199,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-10-28T22:16:09.122Z",
-        "precio": 43199,
-        "precioAnterior": 71999,
-        "descuento": 40
-      }
-    ],
-    "subcategory": null,
-    "size": "42"
-  },
-  {
     "id": "sportline-2091661",
     "name": "Botines Topper San Ciro V Tf Hombre",
     "normalizedName": "botines topper san ciro v tf hombre",
@@ -227124,42 +227041,6 @@
       }
     ],
     "subcategory": "Sintético"
-  },
-  {
-    "id": "sportline-2093968",
-    "name": "Conjunto Topper Br Kids Niño",
-    "normalizedName": "conjunto topper br kids nino",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Niños",
-    "color": "Violeta",
-    "sizes": [
-      "42",
-      "44"
-    ],
-    "price": 45599,
-    "listPrice": 75999,
-    "discount": 40,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050971/801476000168372_1.jpg.jpg?v=639234851049600000",
-    "productUrl": "https://www.sportline.com.ar/br-kids-801476000168372/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 45599,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-10-28T22:16:09.122Z",
-        "precio": 45599,
-        "precioAnterior": 75999,
-        "descuento": 40
-      }
-    ],
-    "subcategory": null,
-    "size": "42"
   },
   {
     "id": "sportline-2094000",
@@ -229096,41 +228977,6 @@
     ],
     "subcategory": null,
     "size": "27.5"
-  },
-  {
-    "id": "sportline-2095513",
-    "name": "Conjunto Topper Deportivo Gd Niño",
-    "normalizedName": "conjunto topper deportivo gd nino",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Niños",
-    "color": "Azul",
-    "sizes": [
-      "42"
-    ],
-    "price": 40799,
-    "listPrice": 71999,
-    "discount": 43,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050963/801476000166613_1.jpg.jpg?v=639234850840500000",
-    "productUrl": "https://www.sportline.com.ar/deportivo-gd-801476000166613/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 40799,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-10-29T04:23:54.000Z",
-        "precio": 40799,
-        "precioAnterior": 71999,
-        "descuento": 43
-      }
-    ],
-    "subcategory": null,
-    "size": "42"
   },
   {
     "id": "puma-405345",
@@ -296884,42 +296730,6 @@
     "size": "39"
   },
   {
-    "id": "newsport-73825",
-    "name": "Conjunto Racing Nike Home Stadium 2026 Bebe",
-    "normalizedName": "conjunto racing nike home stadium 2026 bebe",
-    "brand": "Nike",
-    "category": "Botines",
-    "gender": "Niños",
-    "color": "Celeste",
-    "size": "24",
-    "sizes": [
-      "24",
-      "36"
-    ],
-    "price": 43999,
-    "listPrice": 55000,
-    "discount": 20,
-    "imageUrl": "https://newsport.vteximg.com.br/arquivos/ids/21389888/A37201100-A.jpg?v=639228476602070000",
-    "productUrl": "https://www.newsport.com.ar/conjunto-racing-club-nike-home-stadium-2026-bebe-a37201100/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 43999,
-    "storeSlug": "newsport",
-    "storeName": "New Sport",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T04:57:46.836Z",
-        "precio": 43999,
-        "precioAnterior": 55000,
-        "descuento": 20
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
     "id": "tiendafuencarral-68380",
     "name": "Chinelas Adidas Originals Adifom Adilette 94 Unisex",
     "normalizedName": "chinelas adidas originals adifom adilette 94 unisex",
@@ -336723,76 +336533,6 @@
     "subcategory": null
   },
   {
-    "id": "opensports-45723",
-    "name": "Conjunto Deportivo Topper Training",
-    "normalizedName": "conjunto deportivo topper training",
-    "brand": "Deportivo",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 65000,
-    "listPrice": 104999,
-    "discount": 38,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/1/6/164688_0_8.jpg",
-    "productUrl": "https://www.opensports.com.ar/conjunto-deportivo-topper-training-164688.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 65000,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 65000,
-        "precioAnterior": 104999,
-        "descuento": 38
-      }
-    ],
-    "subcategory": "Training"
-  },
-  {
-    "id": "opensports-29151",
-    "name": "Cuerda Nike Speed",
-    "normalizedName": "cuerda nike speed",
-    "brand": "Nike",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 39999,
-    "listPrice": 49999,
-    "discount": 20,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/a/c/ac4196-027_0.jpg",
-    "productUrl": "https://www.opensports.com.ar/cuerda-nike-speed-ac4196-027.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 33999,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 33999,
-        "precioAnterior": 49999,
-        "descuento": 32
-      },
-      {
-        "fecha": "2026-11-10T14:31:20.770Z",
-        "precio": 39999,
-        "precioAnterior": 49999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "tripstore-167374",
     "name": "Zapatillas Adidas Originals Forum Low CL Infant",
     "normalizedName": "zapatillas adidas originals forum low cl infant",
@@ -336826,76 +336566,6 @@
         "precio": 79999,
         "precioAnterior": 89999,
         "descuento": 11
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "opensports-194065",
-    "name": "Conjunto Topper Rise",
-    "normalizedName": "conjunto topper rise",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 99999,
-    "listPrice": 119999,
-    "discount": 17,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/1/6/168164_0.jpg",
-    "productUrl": "https://www.opensports.com.ar/conjunto-topper-rise-168164.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 99999,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 99999,
-        "precioAnterior": 119999,
-        "descuento": 17
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "opensports-6341",
-    "name": "Jersey Pavé Sleeves",
-    "normalizedName": "jersey pave sleeves",
-    "brand": "Pavé",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 48999,
-    "listPrice": 68734,
-    "discount": 29,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/p/a/pavjerslee203-106_0.jpg",
-    "productUrl": "https://www.opensports.com.ar/jersey-pav-sleeves-pavjerslee203-106.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 45999,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 45999,
-        "precioAnterior": 68734,
-        "descuento": 33
-      },
-      {
-        "fecha": "2026-11-10T22:54:50.041Z",
-        "precio": 48999,
-        "precioAnterior": 68734,
-        "descuento": 29
       }
     ],
     "subcategory": null
@@ -338726,39 +338396,6 @@
     "subcategory": null
   },
   {
-    "id": "adidas-JD0466",
-    "name": "Conjunto Deportivo Tiro 25 Essentials",
-    "normalizedName": "conjunto deportivo tiro 25 essentials",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Black / White",
-    "size": "S",
-    "sizes": [],
-    "price": 118999,
-    "listPrice": 169999,
-    "discount": 30,
-    "imageUrl": "https://assets.adidas.com/images/w_280,h_280,f_auto,q_auto:sensitive/c2db957bbc61472a82fda82cb87993d9_9366/conjunto-deportivo-tiro-25-essentials.jpg",
-    "productUrl": "https://www.adidas.com.ar/ar/conjunto-deportivo-tiro-25-essentials/JD0466.html",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 118999,
-    "storeSlug": "adidas",
-    "storeName": "Adidas",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-26T16:40:25.353Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 118999,
-        "precioAnterior": 169999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "adidas-JQ8072",
     "name": "Zapatillas adidas x Marvel Spider-Man Grand Court para Niños",
     "normalizedName": "zapatillas adidas x marvel spider-man grand court para ninos",
@@ -338786,39 +338423,6 @@
         "fecha": "2026-11-04T23:18:02.229Z",
         "precio": 58999,
         "precioAnterior": 84999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "adidas-JP1921",
-    "name": "Conjunto Deportivo de River Plate Tiro 25",
-    "normalizedName": "conjunto deportivo de river plate tiro 25",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Black",
-    "size": "S",
-    "sizes": [],
-    "price": 149999,
-    "listPrice": 229999,
-    "discount": 30,
-    "imageUrl": "https://assets.adidas.com/images/w_280,h_280,f_auto,q_auto:sensitive/d92b82f16f2f4abebe59edf409958157_9366/conjunto-deportivo-de-river-plate-tiro-25.jpg",
-    "productUrl": "https://www.adidas.com.ar/ar/conjunto-deportivo-de-river-plate-tiro-25/JP1921.html",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 149999,
-    "storeSlug": "adidas",
-    "storeName": "Adidas",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 149999,
-        "precioAnterior": 229999,
         "descuento": 30
       }
     ],
@@ -339482,105 +339086,6 @@
     ],
     "subcategory": null,
     "size": "39.5"
-  },
-  {
-    "id": "newsport-60709",
-    "name": "Conjunto River Plate Adidas Temporada 25/26 Hombre",
-    "normalizedName": "conjunto river plate adidas temporada 25/26 hombre",
-    "brand": "Adidas",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Negro",
-    "size": "M",
-    "sizes": [],
-    "price": 160999,
-    "listPrice": 230000,
-    "discount": 30,
-    "imageUrl": "https://newsport.vteximg.com.br/arquivos/ids/20362794/JP1921-A.jpg?v=638852510657830000",
-    "productUrl": "https://www.newsport.com.ar/conjunto-river-plate-adidas-temporada-25-26-hombre-jp1921/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 160999,
-    "storeSlug": "newsport",
-    "storeName": "New Sport",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 160999,
-        "precioAnterior": 230000,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "newsport-60912",
-    "name": "Conjunto Boca Juniors Adidas Tiro 25 Hombre",
-    "normalizedName": "conjunto boca juniors adidas tiro 25 hombre",
-    "brand": "Adidas",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Amarillo",
-    "size": "M",
-    "sizes": [],
-    "price": 160999,
-    "listPrice": 230000,
-    "discount": 30,
-    "imageUrl": "https://newsport.vteximg.com.br/arquivos/ids/20380810/JP1925-A.jpg?v=638857705312030000",
-    "productUrl": "https://www.newsport.com.ar/conjunto-boca-juniors-adidas-tipo-25-hombre-jp1925/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 160999,
-    "storeSlug": "newsport",
-    "storeName": "New Sport",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 160999,
-        "precioAnterior": 230000,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "sportline-2088032",
-    "name": "Conjunto adidas Tiro 25 Essentials Hombre",
-    "normalizedName": "conjunto adidas tiro 25 essentials hombre",
-    "brand": "Adidas",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Azul",
-    "size": "S",
-    "sizes": [],
-    "price": 107099,
-    "listPrice": 169999,
-    "discount": 37,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2005156/004655000JX2216_1.jpg.jpg?v=639230083687800000",
-    "productUrl": "https://www.sportline.com.ar/tiro-25-essentials-004655000jx2216/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 107099,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 107099,
-        "precioAnterior": 169999,
-        "descuento": 37
-      }
-    ],
-    "subcategory": "Campo"
   },
   {
     "id": "solodeportes-578982",
@@ -340248,144 +339753,6 @@
     "size": "34.5"
   },
   {
-    "id": "sportline-2095111",
-    "name": "Conjunto Puma Poly Colorblock Hombre",
-    "normalizedName": "conjunto puma poly colorblock hombre",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Azul",
-    "size": "S",
-    "sizes": [],
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2040861/480325069176641_1.jpg.jpg?v=639233911957770000",
-    "productUrl": "https://www.sportline.com.ar/poly-colorblock-480325069176641/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "sportline-2079791",
-    "name": "Conjunto Puma Teamrise Hombre",
-    "normalizedName": "conjunto puma teamrise hombre",
-    "brand": "Puma",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Blanco",
-    "size": "S",
-    "sizes": [],
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2041475/480655065865303_1.jpg.jpg?v=639233960776430000",
-    "productUrl": "https://www.sportline.com.ar/teamrise-480655065865303/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "sportline-2079084",
-    "name": "Conjunto Puma Teamrise Hombre",
-    "normalizedName": "conjunto puma teamrise hombre",
-    "brand": "Puma",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Negro",
-    "size": "S",
-    "sizes": [],
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2041469/480655065865301_1.jpg.jpg?v=639233960573830000",
-    "productUrl": "https://www.sportline.com.ar/teamrise-480655065865301/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "sportline-2079085",
-    "name": "Conjunto Puma Teamrise Hombre",
-    "normalizedName": "conjunto puma teamrise hombre",
-    "brand": "Puma",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Azul",
-    "size": "M",
-    "sizes": [],
-    "price": 64610,
-    "listPrice": 139999,
-    "discount": 54,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2041472/480655065865302_1.jpg.jpg?v=639233960672630000",
-    "productUrl": "https://www.sportline.com.ar/teamrise-480655065865302/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "liquidacion",
-    "historicalBestPrice": 64610,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 99999,
-        "precioAnterior": 139999,
-        "descuento": 29
-      },
-      {
-        "fecha": "2026-11-06T05:07:52.501Z",
-        "precio": 64610,
-        "precioAnterior": 139999,
-        "descuento": 54
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
     "id": "sportline-2061082",
     "name": "Muñequera Under Armour Performance Unisex",
     "normalizedName": "munequera under armour performance unisex",
@@ -340483,39 +339850,6 @@
       }
     ],
     "subcategory": null
-  },
-  {
-    "id": "sportline-2080327",
-    "name": "Conjunto Under Armour Ua Challenger Hombre",
-    "normalizedName": "conjunto under armour ua challenger hombre",
-    "brand": "Under Armour",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Gris",
-    "size": "M",
-    "sizes": [],
-    "price": 116999,
-    "listPrice": 129999,
-    "discount": 10,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2025110/048655379592025_1.jpg.jpg?v=639231604787000000",
-    "productUrl": "https://www.sportline.com.ar/ua-challenger-048655379592025/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 116999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 116999,
-        "precioAnterior": 129999,
-        "descuento": 10
-      }
-    ],
-    "subcategory": "Campo"
   },
   {
     "id": "solodeportes-144594",
@@ -340670,70 +340004,6 @@
     "size": "44"
   },
   {
-    "id": "opensports-208466",
-    "name": "Conjunto Deportivo Topper Best",
-    "normalizedName": "conjunto deportivo topper best",
-    "brand": "Deportivo",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 100499,
-    "listPrice": 149999,
-    "discount": 33,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/1/6/166972_0__hv66133_9608d13a.jpg",
-    "productUrl": "https://www.opensports.com.ar/conjunto-deportivo-topper-best-166972.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 100499,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 100499,
-        "precioAnterior": 149999,
-        "descuento": 33
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "opensports-83310",
-    "name": "Conjunto Topper",
-    "normalizedName": "conjunto topper",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 90199,
-    "listPrice": 109999,
-    "discount": 18,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/1/6/166973_0.jpg",
-    "productUrl": "https://www.opensports.com.ar/conjunto-topper-166973.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 90199,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 90199,
-        "precioAnterior": 109999,
-        "descuento": 18
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "solodeportes-563534",
     "name": "Muñequeras Topper Corta Blanca",
     "normalizedName": "munequeras topper corta blanca",
@@ -340761,38 +340031,6 @@
         "precio": 7900,
         "precioAnterior": 10999,
         "descuento": 28
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-119842",
-    "name": "Conjunto Topper Deportivo Negro",
-    "normalizedName": "conjunto topper deportivo negro",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 69999,
-    "listPrice": 94999,
-    "discount": 26,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-topper-deportivo-negro-800020163656001-1-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-topper-deportivo-negro.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 69999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 69999,
-        "precioAnterior": 94999,
-        "descuento": 26
       }
     ],
     "subcategory": null
@@ -340983,172 +340221,6 @@
     "size": "35"
   },
   {
-    "id": "solodeportes-119410",
-    "name": "Conjunto Topper Basico Negro",
-    "normalizedName": "conjunto topper basico negro",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 69999,
-    "listPrice": 84999,
-    "discount": 18,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-basico-800020163679001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/4815195.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 69999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 69999,
-        "precioAnterior": 84999,
-        "descuento": 18
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-550113",
-    "name": "Conjunto Topper Basico Azul",
-    "normalizedName": "conjunto topper basico azul",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 67999,
-    "listPrice": 84999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/8/0/800020163684001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-basico-72364964-1.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 67999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 67999,
-        "precioAnterior": 84999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-550102",
-    "name": "Conjunto Topper Basico Negro",
-    "normalizedName": "conjunto topper basico negro",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 69999,
-    "listPrice": 94999,
-    "discount": 26,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/8/0/800020163683001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-basico-84549964-1.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 69999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 69999,
-        "precioAnterior": 94999,
-        "descuento": 26
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-64191",
-    "name": "Conjunto Topper De Entrenamiento Gris",
-    "normalizedName": "conjunto topper de entrenamiento gris",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 79999,
-    "listPrice": 99999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-topper-de-entrenamiento-gris-800020166455001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-topper-de-entrenamiento-gris.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 79999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 79999,
-        "precioAnterior": 99999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": "Training"
-  },
-  {
-    "id": "solodeportes-465705",
-    "name": "Conjunto Topper De Entrenamiento Negro",
-    "normalizedName": "conjunto topper de entrenamiento negro",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 89999,
-    "listPrice": 109999,
-    "discount": 18,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-topper-de-entrenamiento-negro-800020166973001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-topper-de-entrenamiento-negro.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 87999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 87999.2,
-        "precioAnterior": 109999,
-        "descuento": 20
-      },
-      {
-        "fecha": "2026-11-11T13:37:57.643Z",
-        "precio": 89999,
-        "precioAnterior": 109999,
-        "descuento": 18
-      }
-    ],
-    "subcategory": "Training"
-  },
-  {
     "id": "solodeportes-142028",
     "name": "Zapatillas Topper Tyler Unisex Verde",
     "normalizedName": "zapatillas topper tyler unisex verde",
@@ -341183,44 +340255,6 @@
     ],
     "subcategory": null,
     "size": "35"
-  },
-  {
-    "id": "solodeportes-493255",
-    "name": "Conjunto Topper De Entrenamiento Azul",
-    "normalizedName": "conjunto topper de entrenamiento azul",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 99999,
-    "listPrice": 149999,
-    "discount": 33,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-topper-de-entrenamiento-azul-800020166972001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-topper-de-entrenamiento-azul.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 99999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 119999.2,
-        "precioAnterior": 149999,
-        "descuento": 20
-      },
-      {
-        "fecha": "2026-11-11T13:37:57.643Z",
-        "precio": 99999,
-        "precioAnterior": 149999,
-        "descuento": 33
-      }
-    ],
-    "subcategory": "Training"
   },
   {
     "id": "solodeportes-142884",
@@ -341328,105 +340362,6 @@
     ],
     "subcategory": null,
     "size": "45"
-  },
-  {
-    "id": "sportline-2050080",
-    "name": "Conjunto Topper Bas Dep Gd Hombre",
-    "normalizedName": "conjunto topper bas dep gd hombre",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Negro",
-    "size": "L",
-    "sizes": [],
-    "price": 53999,
-    "listPrice": 89999,
-    "discount": 40,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050526/801325000163679_1.jpg.jpg?v=639234822769730000",
-    "productUrl": "https://www.sportline.com.ar/bas-dep-gd-801325000163679/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 53999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 53999,
-        "precioAnterior": 89999,
-        "descuento": 40
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "sportline-2092051",
-    "name": "Conjunto Topper Trng Hombre",
-    "normalizedName": "conjunto topper trng hombre",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Azul",
-    "size": "M",
-    "sizes": [],
-    "price": 70199,
-    "listPrice": 116999,
-    "discount": 40,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050496/801310000167438_1.jpg.jpg?v=639234813453370000",
-    "productUrl": "https://www.sportline.com.ar/trng-801310000167438/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 70199,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 70199,
-        "precioAnterior": 116999,
-        "descuento": 40
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "sportline-2086484",
-    "name": "Conjunto Topper Basico Mujer",
-    "normalizedName": "conjunto topper basico mujer",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Mujer",
-    "color": "Negro",
-    "size": "L",
-    "sizes": [],
-    "price": 89999,
-    "listPrice": 149999,
-    "discount": 40,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050499/801310000167496_1.jpg.jpg?v=639234813544370000",
-    "productUrl": "https://www.sportline.com.ar/basico-801310000167496/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 89999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-04T23:18:02.229Z",
-        "precio": 89999,
-        "precioAnterior": 149999,
-        "descuento": 40
-      }
-    ],
-    "subcategory": null
   },
   {
     "id": "sportline-2086041",
@@ -350392,39 +349327,6 @@
     ],
     "subcategory": null,
     "size": "40"
-  },
-  {
-    "id": "sportline-2093546",
-    "name": "Conjunto Topper Trainning Hombre",
-    "normalizedName": "conjunto topper trainning hombre",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Azul",
-    "size": "L",
-    "sizes": [],
-    "price": 109999,
-    "listPrice": 116999,
-    "discount": 6,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050520/801310000168226_1.jpg.jpg?v=639234822634430000",
-    "productUrl": "https://www.sportline.com.ar/trainning-801310000168226/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 109999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-06T05:07:52.501Z",
-        "precio": 109999,
-        "precioAnterior": 116999,
-        "descuento": 6
-      }
-    ],
-    "subcategory": null
   },
   {
     "id": "moov-NIFQ8903-002",
@@ -397615,71 +396517,6 @@
     "subcategory": null
   },
   {
-    "id": "sportline-2086483",
-    "name": "Conjunto Topper Trng Hombre",
-    "normalizedName": "conjunto topper trng hombre",
-    "brand": "Topper",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Negro",
-    "size": "L",
-    "sizes": [],
-    "price": 109999,
-    "listPrice": 116999,
-    "discount": 6,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2050487/801310000166973_1.jpg.jpg?v=639234813267900000",
-    "productUrl": "https://www.sportline.com.ar/trng-801310000166973/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 109999,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-13T14:14:06.788Z",
-        "precio": 109999,
-        "precioAnterior": 116999,
-        "descuento": 6
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "newbalance-N2T000275",
-    "name": "WTA43536 LOGO OVERSIZED JERSEY",
-    "normalizedName": "wta43536 logo oversized jersey",
-    "brand": "New Balance",
-    "category": "Zapatillas",
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 32899.3,
-    "listPrice": 46999,
-    "discount": 30,
-    "imageUrl": "https://www.newbalance.com.ar/on/demandware.static/-/Sites-siteCatalog_NBEU/default/dw37d353c2/new_images/N2T000275550/IMAGE-1.jpeg",
-    "productUrl": "https://www.newbalance.com.ar/mujer-indumentaria-N2T000275.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 32899.3,
-    "storeSlug": "newbalance",
-    "storeName": "New Balance",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-13T14:14:06.788Z",
-        "precio": 32899.3,
-        "precioAnterior": 46999,
-        "descuento": 30
-      }
-    ],
-    "sizes": [],
-    "subcategory": null
-  },
-  {
     "id": "moov-CO157003C",
     "storeSlug": "moov",
     "storeName": "Moov",
@@ -419250,41 +418087,6 @@
     "subcategory": "Campo"
   },
   {
-    "id": "newsport-65394",
-    "name": "Conjunto Argentina Adidas Afa 2026 NiÑo/a",
-    "normalizedName": "conjunto argentina adidas afa 2026 nino/a",
-    "brand": "Adidas",
-    "category": "Botines",
-    "gender": "Niños",
-    "color": "Azul",
-    "size": "47",
-    "sizes": [
-      "47"
-    ],
-    "price": 132999,
-    "listPrice": 190000,
-    "discount": 30,
-    "imageUrl": "https://newsport.vteximg.com.br/arquivos/ids/20667452/JY9632-A.jpg?v=638980457722770000",
-    "productUrl": "https://www.newsport.com.ar/conjunto-argentina-adidas-afa-2026-nino-a-jy9632/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 132999,
-    "storeSlug": "newsport",
-    "storeName": "New Sport",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-26T16:40:25.353Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-19T15:32:36.089Z",
-        "precio": 132999,
-        "precioAnterior": 190000,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
     "id": "solodeportes-141918",
     "name": "Zapatillas Entrenamiento Topper Squat Negra",
     "normalizedName": "zapatillas entrenamiento topper squat negra",
@@ -423447,41 +422249,6 @@
     ],
     "subcategory": null,
     "size": "34"
-  },
-  {
-    "id": "opensports-58430",
-    "name": "Conjunto Deportivo Topper",
-    "normalizedName": "conjunto deportivo topper",
-    "brand": "Deportivo",
-    "category": "Zapatillas",
-    "size": "35",
-    "sizes": [
-      "35"
-    ],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 65000,
-    "listPrice": 125999,
-    "discount": 48,
-    "imageUrl": "https://www.opensports.com.ar/media/catalog/product/cache/13f2762f70dade795124aae2788a0d51/1/6/163449_0_6.jpg",
-    "productUrl": "https://www.opensports.com.ar/conjunto-deportivo-topper-163449.html",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 65000,
-    "storeSlug": "opensports",
-    "storeName": "OpenSports",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-21T14:28:51.906Z",
-        "precio": 65000,
-        "precioAnterior": 125999,
-        "descuento": 48
-      }
-    ],
-    "subcategory": null
   },
   {
     "id": "moov-RE100211546",
@@ -444662,38 +443429,6 @@
     "size": "45"
   },
   {
-    "id": "solodeportes-509874",
-    "name": "Conjunto Adidas Linear Azul",
-    "normalizedName": "conjunto adidas linear azul",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 111999.2,
-    "listPrice": 139999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-adidas-linear-azul-100020jn1809001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-adidas-linear-azul.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 111999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 111999.2,
-        "precioAnterior": 139999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "solodeportes-560870",
     "name": "Zapatillas Adidas Streettalk Blanca",
     "normalizedName": "zapatillas adidas streettalk blanca",
@@ -446196,38 +444931,6 @@
     "size": "45"
   },
   {
-    "id": "solodeportes-496588",
-    "name": "Conjunto De River Adidas Negro",
-    "normalizedName": "conjunto de river adidas negro",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 183999.2,
-    "listPrice": 229999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-de-river-adidas-negro-100020jp1921001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-de-river-adidas-negro.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 183999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 183999.2,
-        "precioAnterior": 229999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "solodeportes-608369",
     "name": "Zapatillas Adidas Superstar II Blanca",
     "normalizedName": "zapatillas adidas superstar ii blanca",
@@ -447521,38 +446224,6 @@
     "size": "34.5"
   },
   {
-    "id": "solodeportes-640593",
-    "name": "Conjunto Adidas Essentials Mujer Rosa",
-    "normalizedName": "conjunto adidas essentials mujer rosa",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Mujer",
-    "color": "Varios",
-    "price": 111999.2,
-    "listPrice": 139999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-adidas-essentials-mujer-rosa-100020kt0513001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-adidas-essentials-3-tiras-mujer-rosa.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 111999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 111999.2,
-        "precioAnterior": 139999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "solodeportes-475782",
     "name": "Zapatillas Adidas Lightblaze Mujer Blanca",
     "normalizedName": "zapatillas adidas lightblaze mujer blanca",
@@ -448010,70 +446681,6 @@
     ],
     "subcategory": null,
     "size": "38.5"
-  },
-  {
-    "id": "solodeportes-490382",
-    "name": "Conjunto Puma Colorblock Azul",
-    "normalizedName": "conjunto puma colorblock azul",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 104999,
-    "listPrice": 149999,
-    "discount": 30,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-colorblock-azul-640020684856016-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-colorblock-azul.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 104999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 104999,
-        "precioAnterior": 149999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-488700",
-    "name": "Conjunto Puma Colorblock Negro",
-    "normalizedName": "conjunto puma colorblock negro",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 104999,
-    "listPrice": 149999,
-    "discount": 30,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-colorblock-negro-640020684856001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-colorblock-negro.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 104999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 104999,
-        "precioAnterior": 149999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
   },
   {
     "id": "solodeportes-577345",
@@ -449252,38 +447859,6 @@
     "size": "39.5"
   },
   {
-    "id": "solodeportes-624102",
-    "name": "Conjunto Puma Poly Colorblock Negra",
-    "normalizedName": "conjunto puma poly colorblock negra",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 83999,
-    "listPrice": 139999,
-    "discount": 40,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-poly-colorblock-negra-640020691766001-f.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-poly-colorblock-negra.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 83999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 83999,
-        "precioAnterior": 139999,
-        "descuento": 40
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "solodeportes-565120",
     "name": "Botas Puma Speedcat Unisex Negra",
     "normalizedName": "botas puma speedcat unisex negra",
@@ -449487,38 +448062,6 @@
     "size": "34.5"
   },
   {
-    "id": "solodeportes-609824",
-    "name": "Conjunto Puma Poly Colorblock Azul",
-    "normalizedName": "conjunto puma poly colorblock azul",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-poly-colorblock-azul-1-640020691766041-1_2_.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-poly-colorblock-azul-1.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "solodeportes-523592",
     "name": "Zapatillas Puma Mayze Mujer Negra",
     "normalizedName": "zapatillas puma mayze mujer negra",
@@ -449555,134 +448098,6 @@
     ],
     "subcategory": null,
     "size": "34.5"
-  },
-  {
-    "id": "solodeportes-609949",
-    "name": "Conjunto Puma Essentials Block Verde",
-    "normalizedName": "conjunto puma essentials block verde",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 111999.2,
-    "listPrice": 139999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-essentials-block-verde-640020691767041-1.jpeg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-essentials-block-verde.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 111999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 111999.2,
-        "precioAnterior": 139999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-604955",
-    "name": "Conjunto Puma Essentials Block Azulino",
-    "normalizedName": "conjunto puma essentials block azulino",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-essentials-colorblock-azulino-640020691767065-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-essentials-colorblock-azulino.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-604949",
-    "name": "Conjunto Puma Essentials Block Azul",
-    "normalizedName": "conjunto puma essentials block azul",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-essentials-colorblock-azul-640020691767016-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-essentials-colorblock-azul.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
-    "id": "solodeportes-604932",
-    "name": "Conjunto Puma Essentials Block Negro",
-    "normalizedName": "conjunto puma essentials block negro",
-    "brand": "Puma",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 97999,
-    "listPrice": 139999,
-    "discount": 30,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-puma-essentials-colorblock-negro-640020691767001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-puma-essentials-colorblock-negro.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 97999,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-24T17:15:26.103Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 97999,
-        "precioAnterior": 139999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
   },
   {
     "id": "solodeportes-635092",
@@ -450880,102 +449295,6 @@
     ],
     "subcategory": "Training",
     "size": "42"
-  },
-  {
-    "id": "solodeportes-361770",
-    "name": "Conjunto De Futbol Under Armour Challenger Azulino",
-    "normalizedName": "conjunto de futbol under armour challenger azulino",
-    "brand": "Under Armour",
-    "category": "Botines",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 103999.2,
-    "listPrice": 129999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-de-futbol-under-armour-challenger-azulino-700021379592561-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-de-futbol-under-armour-challenger-azulino.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 103999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 103999.2,
-        "precioAnterior": 129999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "solodeportes-361763",
-    "name": "Conjunto De Futbol Under Armour Challenger Gris",
-    "normalizedName": "conjunto de futbol under armour challenger gris",
-    "brand": "Under Armour",
-    "category": "Botines",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 103999.2,
-    "listPrice": 129999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-de-futbol-under-armour-challenger-gris-5894195-700021379592025-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-de-futbol-under-armour-challenger-gris-5894195.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 103999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 103999.2,
-        "precioAnterior": 129999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "solodeportes-105939",
-    "name": "Conjunto Under Armour Entrenamiento EMEA Knit Negro",
-    "normalizedName": "conjunto under armour entrenamiento emea knit negro",
-    "brand": "Under Armour",
-    "category": "Zapatillas",
-    "sizes": [],
-    "gender": "Unisex",
-    "color": "Varios",
-    "price": 103999.2,
-    "listPrice": 129999,
-    "discount": 20,
-    "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/c/o/conjunto-under-armour-entrenamiento-emea-knit-negro-700021357139001-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
-    "productUrl": "https://www.solodeportes.com.ar/conjunto-under-armour-entrenamiento-emea-knit-negro.html",
-    "available": false,
-    "freeShipping": false,
-    "offerType": "temporada",
-    "historicalBestPrice": 103999.2,
-    "storeSlug": "solodeportes",
-    "storeName": "Solo Deportes",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-25T17:05:22.048Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-23T17:44:56.606Z",
-        "precio": 103999.2,
-        "precioAnterior": 129999,
-        "descuento": 20
-      }
-    ],
-    "subcategory": "Training"
   },
   {
     "id": "solodeportes-521492",
@@ -483860,7 +482179,12 @@
     "normalizedName": "botines de futsal joma top flex nino nina blanco",
     "brand": "Joma",
     "category": "Botines",
-    "sizes": [],
+    "sizes": [
+      "33",
+      "34",
+      "35",
+      "36"
+    ],
     "gender": "Niños",
     "color": "Varios",
     "price": 51920,
@@ -483868,7 +482192,7 @@
     "discount": 20,
     "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/b/o/botines-de-futsal-joma-top-flex-ni-o-ni-a-blanco-1-10601pjvw2632in-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
     "productUrl": "https://www.solodeportes.com.ar/botines-de-futsal-joma-top-flex-ni-o-ni-a-blanco-1.html",
-    "available": false,
+    "available": true,
     "freeShipping": false,
     "offerType": "temporada",
     "historicalBestPrice": 51920,
@@ -483884,7 +482208,8 @@
         "descuento": 20
       }
     ],
-    "subcategory": "Sala"
+    "subcategory": "Sala",
+    "size": "33"
   },
   {
     "id": "solodeportes-139095",
@@ -484548,7 +482873,9 @@
     "normalizedName": "zapatillas puma meza blanca",
     "brand": "Puma",
     "category": "Zapatillas",
-    "sizes": [],
+    "sizes": [
+      "45"
+    ],
     "gender": "Unisex",
     "color": "Varios",
     "price": 119999.2,
@@ -484556,7 +482883,7 @@
     "discount": 20,
     "imageUrl": "https://www-cdn3.solodeportes.com.ar/media/catalog/product/z/a/zapatillas-puma-meza-blanca-640010312044002-1.jpg?width=240&height=240&store=solodeportes&image-type=small_image",
     "productUrl": "https://www.solodeportes.com.ar/zapatillas-puma-meza-blanca.html",
-    "available": false,
+    "available": true,
     "freeShipping": false,
     "offerType": "temporada",
     "historicalBestPrice": 119999.2,
@@ -484572,7 +482899,8 @@
         "descuento": 20
       }
     ],
-    "subcategory": null
+    "subcategory": null,
+    "size": "45"
   },
   {
     "id": "solodeportes-375643",
@@ -532376,39 +530704,6 @@
     "subcategory": null
   },
   {
-    "id": "adidas-JP1920",
-    "name": "Conjunto Deportivo de River Plate Tiro 25",
-    "normalizedName": "conjunto deportivo de river plate tiro 25",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Team Power Red 2",
-    "size": "M",
-    "sizes": [],
-    "price": 149999,
-    "listPrice": 229999,
-    "discount": 30,
-    "imageUrl": "https://assets.adidas.com/images/w_280,h_280,f_auto,q_auto:sensitive/4c9913ebec3947b8a32edd044d761795_9366/conjunto-deportivo-de-river-plate-tiro-25.jpg",
-    "productUrl": "https://www.adidas.com.ar/ar/conjunto-deportivo-de-river-plate-tiro-25/JP1920.html",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 149999,
-    "storeSlug": "adidas",
-    "storeName": "Adidas",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-25T17:05:22.048Z",
-        "precio": 149999,
-        "precioAnterior": 229999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
-  },
-  {
     "id": "adidas-JR3848",
     "name": "Zapatillas Handball Spezial",
     "normalizedName": "zapatillas handball spezial",
@@ -535024,72 +533319,6 @@
       }
     ],
     "subcategory": null
-  },
-  {
-    "id": "sportline-2094622",
-    "name": "Conjunto adidas River Plate 26 Hombre",
-    "normalizedName": "conjunto adidas river plate 26 hombre",
-    "brand": "Adidas",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Blanco",
-    "size": "L",
-    "sizes": [],
-    "price": 174999.3,
-    "listPrice": 249999,
-    "discount": 30,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2005183/004655000KB8852_1.jpg.jpg?v=639230084377300000",
-    "productUrl": "https://www.sportline.com.ar/river-plate-26-004655000kb8852/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 174999.3,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-25T17:05:22.048Z",
-        "precio": 174999.3,
-        "precioAnterior": 249999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
-  },
-  {
-    "id": "sportline-2094621",
-    "name": "Conjunto adidas Boca Juniors 26 Hombre",
-    "normalizedName": "conjunto adidas boca juniors 26 hombre",
-    "brand": "Adidas",
-    "category": "Botines",
-    "gender": "Hombre",
-    "color": "Azul",
-    "size": "M",
-    "sizes": [],
-    "price": 174999.3,
-    "listPrice": 249999,
-    "discount": 30,
-    "imageUrl": "https://sportline.vteximg.com.br/arquivos/ids/2005178/004655000KB6269_1.jpg.jpg?v=639230084236470000",
-    "productUrl": "https://www.sportline.com.ar/boca-juniors-26-004655000kb6269/p",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 174999.3,
-    "storeSlug": "sportline",
-    "storeName": "SportLine",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-25T17:05:22.048Z",
-        "precio": 174999.3,
-        "precioAnterior": 249999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": "Campo"
   },
   {
     "id": "tripstore-168768",
@@ -551579,39 +549808,6 @@
       }
     ],
     "subcategory": "Skate"
-  },
-  {
-    "id": "adidas-JD0467",
-    "name": "Conjunto Deportivo Tiro 25 Essentials",
-    "normalizedName": "conjunto deportivo tiro 25 essentials",
-    "brand": "Adidas",
-    "category": "Zapatillas",
-    "gender": "Hombre",
-    "color": "Team Navy / Red",
-    "size": "L",
-    "sizes": [],
-    "price": 118999,
-    "listPrice": 169999,
-    "discount": 30,
-    "imageUrl": "https://assets.adidas.com/images/w_280,h_280,f_auto,q_auto:sensitive/b9d73cee97854edfaab963d5c8d01257_9366/conjunto-deportivo-tiro-25-essentials.jpg",
-    "productUrl": "https://www.adidas.com.ar/ar/conjunto-deportivo-tiro-25-essentials/JD0467.html",
-    "available": true,
-    "freeShipping": false,
-    "offerType": "outlet",
-    "historicalBestPrice": 118999,
-    "storeSlug": "adidas",
-    "storeName": "Adidas",
-    "province": "Buenos Aires",
-    "updatedAt": "2026-11-29T15:21:49.475Z",
-    "priceHistory": [
-      {
-        "fecha": "2026-11-28T15:20:13.913Z",
-        "precio": 118999,
-        "precioAnterior": 169999,
-        "descuento": 30
-      }
-    ],
-    "subcategory": null
   },
   {
     "id": "adidas-JI4329",

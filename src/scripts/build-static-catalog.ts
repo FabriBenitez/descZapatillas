@@ -1,13 +1,22 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { obtenerProductosSinHistorial } from "../lib/productos";
+import { esCalzadoPermitido } from "../lib/formato";
 
 async function main() {
   const t0 = performance.now();
   const productos = await obtenerProductosSinHistorial();
 
+  // Filtrar de raíz cualquier producto sin talles verificados o que no sea calzado permitido
+  const productosValidos = productos.filter(
+    (p) =>
+      Array.isArray(p.sizes) &&
+      p.sizes.length > 0 &&
+      esCalzadoPermitido(p.name, p.category),
+  );
+
   // Podar propiedades redundantes o no usadas en la grilla del comparador para reducir drásticamente el peso del JSON en conexiones móviles
-  const catalogoCompacto = productos.map((p) => ({
+  const catalogoCompacto = productosValidos.map((p) => ({
     id: p.id,
     name: p.name,
     brand: p.brand,
@@ -18,6 +27,7 @@ async function main() {
     discount: p.discount,
     imageUrl: p.imageUrl,
     productUrl: p.productUrl,
+    size: p.size ?? p.sizes?.[0],
     sizes: p.sizes,
     gender: p.gender,
     color: p.color,

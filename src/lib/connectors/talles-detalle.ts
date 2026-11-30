@@ -332,6 +332,73 @@ export async function obtenerTallesDesdeDetalle(
   productUrl: string,
   plataforma: PlataformaDetalleTalles,
 ) {
+  // Fast path para tiendas Demandware (Dexter, Moov, StockCenter): API JSON de variantes directa, ultra rápida y sin bloqueo
+  if (plataforma === "demandware") {
+    const matchPid = productUrl.match(/\/([A-Za-z0-9_.-]+)\.html/i);
+    if (matchPid) {
+      const pid = matchPid[1];
+      let host = "";
+      let site = "";
+      if (productUrl.includes("dexter.com.ar")) {
+        host = "https://www.dexter.com.ar";
+        site = "Sites-Dexter-Site";
+      } else if (productUrl.includes("moov.com.ar")) {
+        host = "https://www.moov.com.ar";
+        site = "Sites-Moov-Site";
+      } else if (productUrl.includes("stockcenter.com.ar")) {
+        host = "https://www.stockcenter.com.ar";
+        site = "Sites-StockCenter-Site";
+      }
+
+      if (host && site) {
+        try {
+          const varUrl = `${host}/on/demandware.store/${site}/default/Product-Variation?pid=${pid}`;
+          const varResp = await fetch(varUrl, {
+            headers: {
+              Accept: "application/json",
+              "User-Agent":
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+            },
+            signal: AbortSignal.timeout(8000),
+          });
+
+          if (varResp.ok) {
+            const data = (await varResp.json()) as {
+              product?: {
+                variationAttributes?: Array<{
+                  id?: string;
+                  attributeId?: string;
+                  values?: Array<{
+                    displayValue?: string;
+                    value?: string;
+                    selectable?: boolean;
+                  }>;
+                }>;
+              };
+            };
+
+            const sizeAttr = data.product?.variationAttributes?.find(
+              (a) => a.id === "size" || a.attributeId === "size",
+            );
+
+            if (sizeAttr && Array.isArray(sizeAttr.values)) {
+              const tallesDisponibles = sizeAttr.values
+                .filter((v) => v.selectable !== false)
+                .map((v) => String(v.displayValue || v.value).trim())
+                .filter(Boolean);
+
+              if (tallesDisponibles.length > 0) {
+                return normalizarTalles(tallesDisponibles);
+              }
+            }
+          }
+        } catch {
+          // Fallback al scraping tradicional HTML de PDP
+        }
+      }
+    }
+  }
+
   const respuesta = await fetch(absolutizarUrl(productUrl), {
     headers: {
       Accept: "text/html,application/xhtml+xml",

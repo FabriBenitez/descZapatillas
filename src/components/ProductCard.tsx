@@ -142,9 +142,13 @@ export function ProductCard({
               {producto.sizes.slice(0, 4).join(", ")}
               {producto.sizes.length > 4 ? ` (+${producto.sizes.length - 4})` : ""}
             </span>
+          ) : producto.size ? (
+            <span className="bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-tight">
+              ⚠️ Último: T. {producto.size}
+            </span>
           ) : (
             <span className="text-[9px] text-black/40 truncate">
-              {producto.size ?? "Ver en tienda"}
+              Consultar tienda
             </span>
           )}
         </div>

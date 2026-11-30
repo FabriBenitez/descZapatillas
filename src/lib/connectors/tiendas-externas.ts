@@ -1040,7 +1040,14 @@ function construirUrlTienda(
   tienda: ConfiguracionTienda,
   { query = "zapatillas", size, pagina = 0 }: OpcionesBusqueda = {},
 ) {
-  const esBusquedaEspecifica = query !== "zapatillas";
+  const queryNorm = (query || "").trim().toLowerCase();
+  const esBusquedaGeneral = !queryNorm || ["zapatillas", "calzado", "sale", "outlet", "ofertas", "descuentos", "liquidación", "liquidacion"].includes(queryNorm);
+  const esBusquedaEspecifica = !esBusquedaGeneral;
+
+  // Respetar límite total de páginas configuradas para la tienda
+  if (tienda.paginasTotales && pagina >= tienda.paginasTotales) {
+    return null;
+  }
 
   if (tienda.plataforma === "vtex") {
     const pageSize = size ?? VTEX_PAGE_SIZE;

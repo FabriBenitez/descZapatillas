@@ -276,7 +276,12 @@ export function filtrarProductos(
       return false;
     }
 
-    if (filtros.soloStock && !producto.available && (!Array.isArray(producto.sizes) || producto.sizes.length === 0)) {
+    // 9. Excluir obligatoriamente cualquier producto que no tenga talles disponibles
+    if (!Array.isArray(producto.sizes) || producto.sizes.length === 0) {
+      return false;
+    }
+
+    if (filtros.soloStock && !producto.available) {
       return false;
     }
 
