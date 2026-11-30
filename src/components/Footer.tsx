@@ -37,10 +37,6 @@ export function Footer() {
               <Link href="/#ofertas" className="block text-xs sm:text-sm font-bold text-black/60 transition-colors hover:text-[#FF4500]">
                 Ofertas destacadas
               </Link>
-              <Link href="/auditoria" className="block text-xs sm:text-sm font-bold text-black/40 transition-colors hover:text-[#FF4500] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Auditoría 24/7</span>
-              </Link>
             </div>
           </div>
 

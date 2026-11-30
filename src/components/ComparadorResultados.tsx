@@ -173,7 +173,7 @@ export function ComparadorResultados({
       if (savedState) {
         try {
           const parsed = JSON.parse(savedState);
-          const VERSION_ACTUAL = "v8";
+          const VERSION_ACTUAL = "v9";
           if (parsed._version !== VERSION_ACTUAL) {
             sessionStorage.removeItem("comparadorState");
           } else {
@@ -207,7 +207,7 @@ export function ComparadorResultados({
 
   useEffect(() => {
     const stateToSave = {
-      _version: "v8",
+      _version: "v9",
       terminoBusqueda,
       ordenSeleccionado,
       filtros,

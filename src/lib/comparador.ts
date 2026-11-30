@@ -277,11 +277,18 @@ export function filtrarProductos(
     }
 
     // 9. Excluir obligatoriamente cualquier producto que no tenga talles disponibles
-    if (!Array.isArray(producto.sizes) || producto.sizes.length === 0) {
+    const tallesDisponibles =
+      Array.isArray(producto.sizes) && producto.sizes.length > 0
+        ? producto.sizes
+        : producto.size
+          ? [producto.size]
+          : [];
+    if (tallesDisponibles.length === 0) {
       return false;
     }
 
-    if (filtros.soloStock && !producto.available) {
+    const estaDisponible = producto.available ?? true;
+    if (filtros.soloStock && !estaDisponible) {
       return false;
     }
 

@@ -23,7 +23,10 @@ export function formatearPorcentaje(valor: number) {
   return `${Math.round(valor)}%`;
 }
 
-export function normalizarTexto(texto: string) {
+export function normalizarTexto(texto: string | null | undefined): string {
+  if (!texto || typeof texto !== "string") {
+    return "";
+  }
   return texto
     .toLowerCase()
     .normalize("NFD")

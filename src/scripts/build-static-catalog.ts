@@ -18,21 +18,27 @@ async function main() {
   // Podar propiedades redundantes o no usadas en la grilla del comparador para reducir drásticamente el peso del JSON en conexiones móviles
   const catalogoCompacto = productosValidos.map((p) => ({
     id: p.id,
+    storeSlug: p.storeSlug || "",
+    storeName: p.storeName || "",
     name: p.name,
+    normalizedName: p.normalizedName || "",
     brand: p.brand,
     category: p.category,
-    storeName: p.storeName,
+    subcategory: p.subcategory ?? null,
+    gender: p.gender || "Unisex",
+    color: p.color || "",
+    size: p.size ?? p.sizes?.[0] ?? "",
+    sizes: p.sizes ?? (p.size ? [p.size] : []),
     price: p.price,
     listPrice: p.listPrice,
     discount: p.discount,
     imageUrl: p.imageUrl,
     productUrl: p.productUrl,
-    size: p.size ?? p.sizes?.[0],
-    sizes: p.sizes,
-    gender: p.gender,
-    color: p.color,
-    freeShipping: p.freeShipping,
+    province: p.province || "Nacional",
+    available: p.available ?? true,
     updatedAt: p.updatedAt,
+    freeShipping: p.freeShipping ?? false,
+    offerType: p.offerType,
   }));
 
   const publicDir = path.join(process.cwd(), "public");
