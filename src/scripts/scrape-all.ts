@@ -5,6 +5,7 @@ import { obtenerTodasLasOfertasMoov } from "../lib/connectors/moov";
 import { obtenerTodasLasOfertasGrid } from "../lib/connectors/grid";
 import { obtenerTodasLasOfertasDexter } from "../lib/connectors/dexter";
 import { obtenerTodasLasOfertasTiendasExternas } from "../lib/connectors/tiendas-externas";
+import { catalogosActivos, recorrerCatalogo, tiendasSinCatalogo, type MetricasCatalogo } from "../lib/connectors/catalogo";
 import type { Producto } from "../types/producto";
 import { normalizarMarca, normalizarTallesArray, normalizarTalleUnico, normalizarCategoria, normalizarColor, normalizarGenero, inferirSubcategoria, esCalzadoPermitido } from "../lib/formato";
 
@@ -104,6 +105,8 @@ function parseCliArgs() {
     quick: Boolean(params.quick || params.rapido || params.fast),
     paginas: typeof params.paginas === "string" ? parseInt(params.paginas, 10) : undefined,
     query: typeof params.query === "string" ? params.query : undefined,
+    // --legacy: vuelve al método anterior (búsquedas por palabra clave con tope de páginas)
+    legacy: Boolean(params.legacy),
   };
 }
 
@@ -138,11 +141,47 @@ async function runScrape() {
 
   const tiendaFiltro = args.tienda;
   const tiendasActivas: Promise<Producto[]>[] = [];
+  const usarCatalogo = !args.legacy && !args.query && !args.quick;
 
-  const ejecutarMoov = !tiendaFiltro || tiendaFiltro === "moov";
-  const ejecutarGrid = !tiendaFiltro || tiendaFiltro === "grid";
-  const ejecutarDexter = !tiendaFiltro || tiendaFiltro === "dexter";
-  const ejecutarExternas = !tiendaFiltro || !["moov", "grid", "dexter"].includes(tiendaFiltro);
+  if (usarCatalogo) {
+    // Recorrido completo de los listados oficiales de calzado y ofertas de cada tienda
+    // (ver src/lib/connectors/catalogo.ts). Reemplaza las búsquedas por palabra clave,
+    // que dejaban afuera productos por topes de páginas y cortes tempranos.
+    const catalogos = catalogosActivos(tiendaFiltro);
+    console.log(`🧭 Modo catálogo completo: ${catalogos.length} tienda(s)`);
+    const metricas: MetricasCatalogo[] = [];
+    for (const cfg of catalogos) {
+      tiendasActivas.push(
+        recorrerCatalogo(cfg).then(({ productos, metricas: m }) => {
+          metricas.push(m);
+          console.log(
+            `  ✓ ${m.nombre}: ${m.productos} productos (${m.conDescuento} con descuento) | ${m.requests} requests, ${m.fallidas} fallidas, ${m.reintentos} reintentos | ${(m.ms / 1000).toFixed(0)}s`,
+          );
+          if (m.errores.length > 0) console.log(`    ⚠️ ${m.errores.slice(0, 3).join(" | ")}`);
+          return productos.filter(esCalzado);
+        }),
+      );
+    }
+    // Tiendas configuradas que todavía no tienen recorrido de catálogo: método anterior.
+    for (const slug of tiendasSinCatalogo().filter((t) => !tiendaFiltro || t === tiendaFiltro)) {
+      tiendasActivas.push(
+        scrapeTiendaMultiQuery(
+          `Tienda (${slug})`,
+          (opts) =>
+            obtenerTodasLasOfertasTiendasExternas({
+              ...(opts as Parameters<typeof obtenerTodasLasOfertasTiendasExternas>[0]),
+              slugTienda: slug,
+            }),
+          busquedasAUsar,
+        ),
+      );
+    }
+  }
+
+  const ejecutarMoov = !usarCatalogo && (!tiendaFiltro || tiendaFiltro === "moov");
+  const ejecutarGrid = !usarCatalogo && (!tiendaFiltro || tiendaFiltro === "grid");
+  const ejecutarDexter = !usarCatalogo && (!tiendaFiltro || tiendaFiltro === "dexter");
+  const ejecutarExternas = !usarCatalogo && (!tiendaFiltro || !["moov", "grid", "dexter"].includes(tiendaFiltro));
 
   if (ejecutarMoov) {
     tiendasActivas.push(

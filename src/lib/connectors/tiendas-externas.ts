@@ -51,7 +51,7 @@ interface VtexSku {
   [key: string]: unknown;
 }
 
-interface VtexProduct {
+export interface VtexProduct {
   productId?: string;
   productName?: string;
   brand?: string;
@@ -71,7 +71,7 @@ interface ShopifyVariant {
   available: boolean;
 }
 
-interface ShopifyProduct {
+export interface ShopifyProduct {
   id: number;
   title: string;
   handle: string;
@@ -82,7 +82,7 @@ interface ShopifyProduct {
   images?: Array<{ src?: string }>;
 }
 
-interface GrimoldiArticulo {
+export interface GrimoldiArticulo {
   idArticulo?: number;
   codigo?: string;
   nombre: string;
@@ -111,7 +111,7 @@ interface AdidasProductItem {
   subTitle?: string;
 }
 
-interface AdidasResponse {
+export interface AdidasResponse {
   itemList?: {
     items?: AdidasProductItem[];
   };
@@ -490,7 +490,7 @@ function obtenerCategoriaVtex(producto: VtexProduct) {
   return limpiarTexto(producto.categories?.[0]?.replace(/\//g, " ")) || "";
 }
 
-function normalizarVtex(tienda: ConfiguracionTienda, productos: VtexProduct[]) {
+export function normalizarVtex(tienda: ConfiguracionTienda, productos: VtexProduct[]) {
   return productos.flatMap((producto): Producto[] => {
     const idBase = limpiarTexto(producto.productId);
     const nombre = limpiarTexto(producto.productName);
@@ -555,7 +555,7 @@ function leerGtmProducto(valor: string | undefined): GtmProduct | null {
   }
 }
 
-function normalizarDemandware(tienda: ConfiguracionTienda, html: string) {
+export function normalizarDemandware(tienda: ConfiguracionTienda, html: string) {
   const $ = cheerio.load(html);
   const productos = new Map<string, Producto>();
 
@@ -626,7 +626,7 @@ function normalizarDemandware(tienda: ConfiguracionTienda, html: string) {
   return Array.from(productos.values());
 }
 
-function normalizarMagento(tienda: ConfiguracionTienda, html: string) {
+export function normalizarMagento(tienda: ConfiguracionTienda, html: string) {
   const $ = cheerio.load(html);
   const productos = new Map<string, Producto>();
 
@@ -705,7 +705,7 @@ function normalizarMagento(tienda: ConfiguracionTienda, html: string) {
   return Array.from(productos.values());
 }
 
-function normalizarDigitalSport(tienda: ConfiguracionTienda, html: string) {
+export function normalizarDigitalSport(tienda: ConfiguracionTienda, html: string) {
   const $ = cheerio.load(html);
   const productos = new Map<string, Producto>();
 
@@ -770,7 +770,7 @@ function normalizarDigitalSport(tienda: ConfiguracionTienda, html: string) {
   return Array.from(productos.values());
 }
 
-function normalizarShopify(tienda: ConfiguracionTienda, productos: ShopifyProduct[]) {
+export function normalizarShopify(tienda: ConfiguracionTienda, productos: ShopifyProduct[]) {
   return productos.flatMap((producto): Producto[] => {
     const idBase = String(producto.id);
     const nombre = limpiarTexto(producto.title);
@@ -844,7 +844,7 @@ function normalizarShopify(tienda: ConfiguracionTienda, productos: ShopifyProduc
   });
 }
 
-function normalizarGrimoldi(tienda: ConfiguracionTienda, articulos: GrimoldiArticulo[]) {
+export function normalizarGrimoldi(tienda: ConfiguracionTienda, articulos: GrimoldiArticulo[]) {
   return articulos.flatMap((articulo): Producto[] => {
     const idBase = String(articulo.idArticulo || articulo.codigo?.replace(/\s+/g, "_") || "");
     const nombreArticulo = limpiarTexto(articulo.nombre);
@@ -893,7 +893,7 @@ function normalizarGrimoldi(tienda: ConfiguracionTienda, articulos: GrimoldiArti
   });
 }
 
-function normalizarAdidas(tienda: ConfiguracionTienda, items: AdidasProductItem[]) {
+export function normalizarAdidas(tienda: ConfiguracionTienda, items: AdidasProductItem[]) {
   return items.flatMap((item): Producto[] => {
     const idBase = limpiarTexto(item.productId);
     const nombre = limpiarTexto(item.displayName);
@@ -944,7 +944,7 @@ function normalizarAdidas(tienda: ConfiguracionTienda, items: AdidasProductItem[
   });
 }
 
-function normalizarPuma(tienda: ConfiguracionTienda, html: string) {
+export function normalizarPuma(tienda: ConfiguracionTienda, html: string) {
   const $ = cheerio.load(html);
   const productos = new Map<string, Producto>();
 

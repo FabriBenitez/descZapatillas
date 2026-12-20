@@ -1,0 +1,29 @@
+name: Auditoria de cobertura
+
+# Corre el scraper (sin escribir en Firebase ni commitear) y compara contra lo que muestra cada web.
+# Ejecutar a mano desde Actions > "Auditoria de cobertura" > Run workflow.
+on:
+  workflow_dispatch:
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Scraper nuevo (sin Firebase, sólo JSON local)
+        run: |
+          echo "DESDE=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_ENV
+          npm run scrape
+      - name: Auditar cobertura contra la base generada
+        run: npx tsx src/scripts/auditar-cobertura.ts --sin-modo-normal --desde=$DESDE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reporte-auditoria
+          path: reporte-auditoria/
