@@ -18,9 +18,11 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - name: Scraper nuevo (sin Firebase, sólo JSON local)
-        run: npm run scrape
+        run: |
+          echo "DESDE=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_ENV
+          npm run scrape
       - name: Auditar cobertura contra la base generada
-        run: npx tsx src/scripts/auditar-cobertura.ts --sin-modo-normal
+        run: npx tsx src/scripts/auditar-cobertura.ts --sin-modo-normal --desde=$DESDE
       - uses: actions/upload-artifact@v4
         if: always()
         with:

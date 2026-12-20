@@ -3,7 +3,7 @@
  * listados oficiales de calzado y ofertas) contra lo que hoy tiene productos-db.json
  * y contra el recorrido normal del nuevo crawler.
  *
- * Uso: npx tsx src/scripts/auditar-cobertura.ts [--tienda=moov] [--sin-modo-normal]
+ * Uso: npx tsx src/scripts/auditar-cobertura.ts [--tienda=moov] [--sin-modo-normal] [--desde=2026-12-20T00:00:00Z]
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -25,7 +25,10 @@ async function main() {
   const dbPath = path.join(process.cwd(), "src", "data", "productos-db.json");
   const db = JSON.parse(await fs.readFile(dbPath, "utf-8")) as Producto[];
   const dbPorTienda = new Map<string, Set<string>>();
+  // --desde=ISO: sólo cuenta productos confirmados por el scraper desde esa fecha (mide una corrida puntual)
+  const desde = typeof args.desde === "string" ? new Date(args.desde).getTime() : 0;
   for (const p of db) {
+    if (desde && new Date(p.updatedAt).getTime() < desde) continue;
     if (!dbPorTienda.has(p.storeSlug)) dbPorTienda.set(p.storeSlug, new Set());
     dbPorTienda.get(p.storeSlug)!.add(p.id);
   }
