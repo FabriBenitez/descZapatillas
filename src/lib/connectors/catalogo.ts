@@ -144,6 +144,8 @@ export const CATALOGOS: ConfigCatalogo[] = [
     ["topper", "Topper", "https://www.topper.com.ar"],
     ["fila", "Fila", "https://tienda.fila.com.ar"],
     ["asics", "Asics", "https://www.asics.com.ar"],
+    // Under Armour migró de Demandware a VTEX (las fichas ahora terminan en /p)
+    ["underarmour", "Under Armour", "https://www.underarmour.com.ar"],
   ].map(
     ([slug, nombre, baseUrl]): ConfigCatalogo => ({
       slug,
@@ -553,7 +555,8 @@ async function crawlMagento(cfg: ConfigCatalogo, m: MetricasCatalogo, lim: Limit
 
   await Promise.all(
     (cfg.listados ?? []).map(async (base) => {
-      const urlPagina = (p: number) => `${base}${base.includes("?") ? "&" : "?"}p=${p + 1}&product_list_limit=36`;
+      // Página 1 = URL limpia (igual que un navegador); el resto con ?p=N.
+      const urlPagina = (p: number) => (p === 0 ? base : `${base}${base.includes("?") ? "&" : "?"}p=${p + 1}`);
       const procesar = (html: string) => {
         const $ = cheerio.load(html);
         const ids: string[] = [];
