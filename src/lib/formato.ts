@@ -301,7 +301,8 @@ export function esCalzadoPermitido(nombre: string, categoria?: string | null): b
   }
 
   // 3. Descartar accesorios de calzado (botineros, cordones, plantillas, limpiadores)
-  if (ACCESORIOS_CALZADO_RE.test(nombreSinMediaCana)) {
+  // ("Zapatillas ... Con Cordones" / "Sin Cordones" describen la zapatilla, no un accesorio)
+  if (ACCESORIOS_CALZADO_RE.test(nombreSinMediaCana.replace(/\b(con|sin)\s+cordon(es)?\b/gi, ""))) {
     return false;
   }
 

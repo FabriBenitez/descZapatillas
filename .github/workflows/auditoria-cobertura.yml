@@ -1,10 +1,9 @@
 name: Auditoria de cobertura
 
+# Corre el scraper (sin escribir en Firebase ni commitear) y compara contra lo que muestra cada web.
+# Ejecutar a mano desde Actions > "Auditoria de cobertura" > Run workflow.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - "claude/auditoria-cobertura"
 
 jobs:
   auditar:

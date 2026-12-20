@@ -65,6 +65,13 @@ Si cargás estas variables en `.env.local`, `src/lib/productos.ts` intentará le
 - `src/lib/connectors/moov.ts`: conector Salesforce Commerce Cloud para ofertas de zapatillas en Moov
 - `src/types/producto.ts`: modelo principal
 
+## Scraper: recorrido completo de catálogos
+
+`npm run scrape` recorre, para cada tienda, sus listados oficiales de calzado y de ofertas hasta el final (`src/lib/connectors/catalogo.ts`): categorías de calzado + sale en Demandware (Moov, Dexter, StockCenter, New Balance), árbol de categorías de calzado ordenado por mejor descuento en VTEX, y paginación nativa en Magento. Tiene reintentos con backoff ante 429/5xx/desafíos anti-bot y concurrencia limitada por tienda.
+
+- `npm run scrape -- --legacy` vuelve al método anterior (búsquedas por marca con tope de páginas).
+- `npx tsx src/scripts/auditar-cobertura.ts` mide cuántas ofertas de calzado muestra cada web y cuántas tiene `productos-db.json` (también se puede correr desde Actions: workflow "Auditoria de cobertura").
+
 ## Conector Moov
 
 Moov no usa VTEX; usa Salesforce Commerce Cloud / Demandware. El conector consulta la grilla de sale con búsqueda `zapatillas`, parsea el HTML y normaliza al modelo `Producto`.
