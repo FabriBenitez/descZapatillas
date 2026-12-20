@@ -1,0 +1,26 @@
+name: Auditoria de cobertura
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "claude/auditoria-cobertura"
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Descubrir tiendas
+        run: node scripts/audit/descubrir.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reporte-auditoria
+          path: reporte-auditoria/
