@@ -269,7 +269,7 @@ export function normalizarGenero(genero: string) {
 }
 
 // Calzado no permitido (chanclas, ojotas, sandalias, slides, crocs, pantuflas, ballerinas, mocasines, tacos)
-const CALZADO_NO_PERMITIDO_RE = /\b(ojota|ojotas|sandalia|sandalias|slide|slides|crocs|croc|pantufla|pantuflas|zueco|zuecos|flip flop|flip-flop|ballerina|ballerinas|chancleta|chancletas|alpargata|alpargatas|taco|tacos|stiletto|stilettos|mocasin|mocasines)\b/i;
+const CALZADO_NO_PERMITIDO_RE = /\b(ojota|ojotas|sandalia|sandalias|slide|slides|crocs|croc|pantufla|pantuflas|zueco|zuecos|flip flop|flip-flop|ballerina|ballerinas|chancleta|chancletas|alpargata|alpargatas|taco|tacos|stiletto|stilettos|mocasin|mocasines|mocassino|zapato|zapatos|borcego|borcegos|guillermina|guillerminas|nautico|nauticos)\b/i;
 
 // Accesorios de calzado / cuidado
 const ACCESORIOS_CALZADO_RE = /\b(botinero|botineros|cordon|cordones|plantilla|plantillas|shampoo|limpiador|impermeabilizante|pomada|cepillo)\b/i;

@@ -24,6 +24,7 @@ import {
   type ShopifyProduct,
   type VtexProduct,
 } from "@/lib/connectors/tiendas-externas";
+import { esCalzadoPermitido } from "@/lib/formato";
 import type { Producto } from "@/types/producto";
 
 const UA =
@@ -295,8 +296,8 @@ async function pedir(
           ...init,
           headers: {
             "User-Agent": UA,
-            Accept: init.accept ?? "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
-            "Accept-Language": "es-AR,es;q=0.9",
+            Accept: init.accept ?? "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
             ...(init.headers as Record<string, string> | undefined),
           },
           signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -336,6 +337,7 @@ async function paginar(
 ) {
   const vistos = new Set<string>();
   const limite = Math.min(totalPaginas ?? maxPaginas, maxPaginas);
+  let tandasCaidas = 0;
   for (let p = 0; p < limite; p += paralelo) {
     const tanda = await Promise.all(
       Array.from({ length: Math.min(paralelo, limite - p) }, (_, i) => obtenerPagina(p + i)),
@@ -343,6 +345,9 @@ async function paginar(
     let nuevos = 0;
     let algunaFallo = false;
     let cortar = false;
+    // Si la tienda nos bloquea (todas las páginas de dos tandas seguidas fallan), abandonamos el listado.
+    tandasCaidas = tanda.every((res) => res === null) ? tandasCaidas + 1 : 0;
+    if (tandasCaidas >= 2) break;
     for (const res of tanda) {
       if (!res) {
         algunaFallo = true;
@@ -367,6 +372,8 @@ async function paginar(
 // Demandware / Salesforce Commerce Cloud
 // =============================================
 
+const RE_CGID_GENERICO = /^(sale|ofertas|liquidacion|outlet|hot-sale)$/i;
+
 function tieneDescuentoDw($: cheerio.CheerioAPI, el: Parameters<cheerio.CheerioAPI>[0]) {
   return $(el).find(".strike-through").length > 0;
 }
@@ -377,16 +384,23 @@ async function crawlDemandware(cfg: ConfigCatalogo, m: MetricasCatalogo, lim: Li
   const tienda = cfg as unknown as ConfiguracionTienda;
   const fichasVistas = new Set<string>();
 
-  const listados: { clave: string; params: Record<string, string>; ordenadoPorDescuento: boolean }[] = [];
+  const listados: { clave: string; params: Record<string, string>; ordenadoPorDescuento: boolean; generico?: boolean }[] = [];
   for (const cgid of cfg.cgids ?? []) {
-    listados.push({ clave: `cgid=${cgid}`, params: { cgid, ...(cfg.sruleDescuento ? { srule: cfg.sruleDescuento } : {}) }, ordenadoPorDescuento: !exhaustivo && Boolean(cfg.sruleDescuento) });
+    listados.push({
+      clave: `cgid=${cgid}`,
+      params: { cgid, ...(cfg.sruleDescuento ? { srule: cfg.sruleDescuento } : {}) },
+      ordenadoPorDescuento: !exhaustivo && Boolean(cfg.sruleDescuento),
+      // Los listados de ofertas mezclan ropa y accesorios: ahí el normalizador asume
+      // categoría "Zapatillas" por defecto, así que exigimos que el nombre sea de calzado.
+      generico: RE_CGID_GENERICO.test(cgid),
+    });
   }
   for (const q of cfg.busquedas ?? []) {
     listados.push({ clave: `q=${q}`, params: { q, ...(cfg.sruleDescuento ? { srule: cfg.sruleDescuento } : {}) }, ordenadoPorDescuento: !exhaustivo && Boolean(cfg.sruleDescuento) });
   }
 
   await Promise.all(
-    listados.map(async ({ params, ordenadoPorDescuento }) => {
+    listados.map(async ({ params, ordenadoPorDescuento, generico }) => {
       let paginasSinDescuento = 0;
       await paginar(async (pagina) => {
         const qs = new URLSearchParams({ ...params, start: String(pagina * sz), sz: String(sz) });
@@ -410,7 +424,10 @@ async function crawlDemandware(cfg: ConfigCatalogo, m: MetricasCatalogo, lim: Li
             }
           }
         });
-        for (const p of normalizarDemandware(tienda, r.body)) productos.set(p.id, p);
+        for (const p of normalizarDemandware(tienda, r.body)) {
+          if (generico && !productos.has(p.id) && !esCalzadoPermitido(p.name, null)) continue;
+          productos.set(p.id, p);
+        }
         // Si el listado está ordenado por descuento, cortamos tras 2 páginas seguidas sin ofertas.
         if (ordenadoPorDescuento && ids.length > 0) {
           paginasSinDescuento = conDesc === 0 ? paginasSinDescuento + 1 : 0;
