@@ -36,7 +36,7 @@ export function FloatingMascot() {
           exit={{ opacity: 0, y: 16, scale: 0.9 }}
           transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
           whileTap={{ scale: 0.94 }}
-          className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-linea bg-superficie p-1.5 shadow-[0_1px_2px_rgba(23,24,28,0.06),0_8px_24px_rgba(23,24,28,0.12)] sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
+          className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-linea bg-superficie p-1.5 shadow-[0_1px_2px_rgba(71,47,38,0.06),0_8px_24px_rgba(71,47,38,0.12)] sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
           aria-label="Volver arriba"
         >
           <img 

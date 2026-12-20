@@ -113,7 +113,7 @@ function GrupoPlegable({
         <span className="text-[0.9375rem] font-semibold text-tinta">{titulo}</span>
         <span className="flex min-w-0 items-center gap-2">
           {resumen && (
-            <span className="truncate text-sm font-medium text-naranja-texto">{resumen}</span>
+            <span className="truncate text-sm font-medium text-oferta-texto">{resumen}</span>
           )}
           <ChevronIcon className={`shrink-0 text-muted ${abierto ? "rotate-180" : ""}`} />
         </span>
@@ -323,7 +323,7 @@ export function FiltersSidebar({
             </svg>
             <span>Filtros</span>
             {cantidadFiltrosActivos > 0 && (
-              <span className="numeros inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-naranja px-1 text-xs font-bold text-tinta">
+              <span className="numeros inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-oferta px-1 text-xs font-bold text-tinta">
                 {cantidadFiltrosActivos}
               </span>
             )}

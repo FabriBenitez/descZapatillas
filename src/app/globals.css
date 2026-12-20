@@ -3,25 +3,32 @@
 /*
   Sistema visual "Caja de zapatillas"
   - Papel y tinta para todo lo que es interfaz.
-  - Naranja de la mascota reservado para lo que es oferta (descuentos, CTA de compra).
+  Paleta elegida: café oscuro #472F26, azul cielo #BBD3E0, amarillo #FFCB3D.
+  - Café para texto y botones; cielo para el inicio y fondos suaves.
+  - Amarillo reservado para lo que es oferta (descuentos, CTA de compra).
   - Verde sólo para el ahorro en pesos.
   Una sola familia (Archivo) con dos anchos: expandida para títulos, normal para el resto.
 */
 @theme {
-  --color-papel: #f5f5f3;
+  --color-papel: #f3f7f9;
   --color-superficie: #ffffff;
-  --color-hundido: #efefec;
-  --color-tinta: #17181c;
-  --color-tinta-suave: #2a2c33;
-  --color-muted: #5f6168;
-  --color-tenue: #74767d;
-  --color-linea: #e3e3df;
-  --color-linea-fuerte: #cdcdc8;
-  --color-naranja: #f2520c;
-  --color-naranja-hover: #d94609;
-  --color-naranja-texto: #c2410c;
-  --color-naranja-suave: #fff1ea;
-  --color-verde: #0e7a48;
+  --color-hundido: #e8f0f4;
+  --color-tinta: #472f26;
+  --color-tinta-suave: #5a3d32;
+  --color-muted: #5e4a42;
+  --color-tenue: #7a675f;
+  --color-linea: #dce6eb;
+  --color-linea-fuerte: #c3d3db;
+  --color-primario: #472f26;
+  --color-primario-hover: #33211b;
+  --color-sobre-primario: #ffffff;
+  --color-hero: #bbd3e0;
+  --color-oferta: #ffcb3d;
+  --color-sobre-oferta: #472f26;
+  --color-oferta-hover: #f5bc1f;
+  --color-oferta-texto: #8a5a00;
+  --color-oferta-suave: #fff6d6;
+  --color-verde: #1f7a4c;
   --color-verde-suave: #e8f5ee;
   --color-aviso: #8a5a00;
   --color-aviso-suave: #fff6df;
@@ -82,7 +89,7 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-naranja) 22%, transparent);
+    background: color-mix(in srgb, var(--color-oferta) 22%, transparent);
     color: var(--color-tinta);
   }
 
@@ -93,7 +100,7 @@
 
   input,
   select {
-    caret-color: var(--color-naranja);
+    caret-color: var(--color-oferta);
   }
 
   /* Native select: colores explícitos (fix Windows) */
@@ -160,21 +167,21 @@
   }
 
   .boton--primario {
-    background: var(--color-tinta);
-    color: #fff;
+    background: var(--color-primario);
+    color: var(--color-sobre-primario);
   }
 
   .boton--primario:hover {
-    background: #000;
+    background: var(--color-primario-hover);
   }
 
   .boton--oferta {
-    background: var(--color-naranja);
-    color: var(--color-tinta);
+    background: var(--color-oferta);
+    color: var(--color-sobre-oferta);
   }
 
   .boton--oferta:hover {
-    background: var(--color-naranja-hover);
+    background: var(--color-oferta-hover);
   }
 
   .boton--borde {
@@ -219,9 +226,9 @@
 
   .chip[aria-pressed="true"],
   .chip--activo {
-    background: var(--color-tinta);
-    border-color: var(--color-tinta);
-    color: #fff;
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-sobre-primario);
   }
 
   /* Botón de talle: el elemento firma del sitio (como la grilla de talles de una caja) */
@@ -255,9 +262,9 @@
   }
 
   .talle[aria-pressed="true"] {
-    background: var(--color-tinta);
-    border-color: var(--color-tinta);
-    color: #fff;
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-sobre-primario);
   }
 
   /* Campos */
@@ -294,18 +301,18 @@
     cursor: pointer;
   }
 
-  /* Etiqueta de descuento: un sticker naranja con texto en tinta */
+  /* Etiqueta de descuento: un sticker oferta con texto en tinta */
   .tag-descuento {
     display: inline-flex;
     align-items: center;
     border-radius: 6px;
-    background: var(--color-naranja);
+    background: var(--color-oferta);
     padding: 0.125rem 0.5rem;
     font-size: 0.875rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     line-height: 1.4;
-    color: var(--color-tinta);
+    color: var(--color-sobre-oferta);
   }
 
   .panel {

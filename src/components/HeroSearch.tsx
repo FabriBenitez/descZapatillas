@@ -42,7 +42,7 @@ export function HeroSearch({
   }
 
   return (
-    <section className="border-b border-linea bg-superficie">
+    <section className="border-b border-linea bg-hero">
       <div className="contenedor grid items-center gap-10 py-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 lg:py-16">
         <div className="min-w-0">
           <h1 className="titulo-display max-w-[16ch] text-[2.375rem] text-tinta sm:text-6xl lg:text-[4rem]">
@@ -80,7 +80,7 @@ export function HeroSearch({
                 value={terminoBusqueda}
                 onChange={(evento) => alCambiarBusqueda(evento.target.value)}
                 placeholder="Samba, Air Force…"
-                className="campo h-13 rounded-full bg-papel pl-12 pr-10 text-base sm:h-14"
+                className="campo h-13 rounded-full bg-superficie pl-12 pr-10 text-base sm:h-14"
               />
               {terminoBusqueda && (
                 <button

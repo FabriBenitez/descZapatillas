@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 import { FloatingMascot } from "@/components/FloatingMascot";
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f3",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({

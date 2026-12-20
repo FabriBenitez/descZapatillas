@@ -66,7 +66,7 @@ export function ComparativaTiendas({
               <div className="numeros text-right">
                 <p className="text-lg font-extrabold tracking-tight text-tinta">
                   {formatearPrecio(item.price)}
-                  <span className="ml-2 text-sm font-semibold text-naranja-texto">
+                  <span className="ml-2 text-sm font-semibold text-oferta-texto">
                     −{formatearPorcentaje(item.discount)}
                   </span>
                 </p>
