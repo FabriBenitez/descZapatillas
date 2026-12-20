@@ -10,21 +10,21 @@ const opcionesOrdenamiento: Array<{
   valor: OrdenProductos;
   etiqueta: string;
 }> = [
-  { valor: "precio-asc", etiqueta: "Precio: menor a mayor" },
-  { valor: "precio-desc", etiqueta: "Precio: mayor a menor" },
-  { valor: "descuento-desc", etiqueta: "Descuento: mayor a menor" },
-  { valor: "descuento-asc", etiqueta: "Descuento: menor a mayor" },
+  { valor: "precio-asc", etiqueta: "Menor precio" },
+  { valor: "precio-desc", etiqueta: "Mayor precio" },
+  { valor: "descuento-desc", etiqueta: "Mayor descuento" },
+  { valor: "descuento-asc", etiqueta: "Menor descuento" },
   { valor: "recientes", etiqueta: "Más recientes" },
 ];
 
 export function SortSelect({ valor, alCambiar, ocultarEtiqueta = false }: SortSelectProps) {
   return (
-    <label className={`grid text-[10px] font-black text-black/50 uppercase tracking-widest ${ocultarEtiqueta ? "" : "gap-2"}`}>
-      {!ocultarEtiqueta && <span>Ordenar por</span>}
+    <label className={`grid text-sm font-semibold text-tinta ${ocultarEtiqueta ? "" : "gap-2"}`}>
+      <span className={ocultarEtiqueta ? "sr-only" : ""}>Ordenar por</span>
       <select
         value={valor}
         onChange={(evento) => alCambiar(evento.target.value as OrdenProductos)}
-        className="w-full text-xs font-black text-[#111] border-2 border-[#111] bg-white px-3 py-2 rounded-[4px] shadow-[2px_2px_0px_#111] focus:outline-none focus:ring-0 focus:border-[#FF4500] focus:shadow-[2px_2px_0px_#FF4500] hover:-translate-y-0.5 hover:-translate-x-0.5 hover:shadow-[4px_4px_0px_#111] focus:-translate-y-0.5 focus:-translate-x-0.5 transition-all cursor-pointer appearance-none min-h-10 sm:min-h-11"
+        className="campo text-[0.9375rem] font-medium"
       >
         {opcionesOrdenamiento.map((opcion) => (
           <option key={opcion.valor} value={opcion.valor}>

@@ -4,6 +4,7 @@ import { type ReactNode, useState, useEffect } from "react";
 
 import type { OpcionesFiltros } from "@/lib/comparador";
 import type { FiltrosProductos, OrdenProductos } from "@/types/producto";
+import { IconoCerrar } from "@/components/Header";
 import { SortSelect } from "@/components/SortSelect";
 
 interface FiltersSidebarProps {
@@ -47,14 +48,14 @@ const MARCAS_DESTACADAS = [
 function ChevronIcon({ className }: { className?: string }) {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
-      strokeWidth={2.5}
+      strokeWidth={2}
       stroke="currentColor"
-      className={`h-4 w-4 transition-transform duration-250 ${className}`}
+      aria-hidden="true"
+      className={`h-4 w-4 transition-transform duration-200 ease-[var(--ease-salida)] ${className ?? ""}`}
     >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
     </svg>
   );
 }
@@ -68,14 +69,12 @@ function GrupoSelect({
   alCambiarFiltro,
 }: GrupoSelectProps) {
   return (
-    <label className="grid gap-1.5 text-[10px] font-black text-black/50 uppercase tracking-widest">
+    <label className="grid gap-1.5 text-sm text-muted">
       <span>{etiqueta}</span>
       <select
         value={valor}
         onChange={(evento) => alCambiarFiltro(id, evento.target.value)}
-        className={`w-full text-xs font-black text-[#111] border-2 border-[#111] px-3 py-2.5 rounded-[4px] shadow-[2px_2px_0px_#111] focus:outline-none focus:ring-0 focus:border-[#FF4500] focus:shadow-[2px_2px_0px_#FF4500] transition-all cursor-pointer appearance-none ${
-          valor ? "bg-[#bbf7d0] border-[#10b981] shadow-[2px_2px_0px_#10b981]" : "bg-white"
-        }`}
+        className={`campo text-[0.9375rem] ${valor ? "border-tinta font-semibold" : ""}`}
       >
         <option value="">{placeholder}</option>
         {opciones.map((opcion) => (
@@ -90,35 +89,36 @@ function GrupoSelect({
 
 function GrupoPlegable({
   titulo,
-  badge,
+  resumen,
   children,
   abiertoInicial = true,
 }: {
   titulo: string;
-  badge?: string;
+  resumen?: string;
   children: ReactNode;
   abiertoInicial?: boolean;
 }) {
   const [abierto, setAbierto] = useState(abiertoInicial);
+  const id = `grupo-${titulo.toLowerCase().replace(/\s+/g, "-")}`;
 
   return (
-    <section className="border-t-2 border-[#111]/10 py-3.5 first:border-t-0">
+    <section className="border-t border-linea py-4 first:border-t-0 first:pt-0">
       <button
         type="button"
-        className="flex w-full items-center justify-between gap-3 text-left group"
+        className="flex min-h-8 w-full items-center justify-between gap-3 text-left"
+        aria-expanded={abierto}
+        aria-controls={id}
         onClick={() => setAbierto((valorActual) => !valorActual)}
       >
-        <span className="flex items-center gap-2 text-xs sm:text-sm font-black uppercase tracking-widest text-[#111] group-hover:text-[#FF4500] transition-colors duration-200">
-          <span>{titulo}</span>
-          {badge && (
-            <span className="bg-[#FF4500] text-white border border-[#111] rounded px-1.5 py-0.5 text-[9px] font-black leading-none">
-              {badge}
-            </span>
+        <span className="text-[0.9375rem] font-semibold text-tinta">{titulo}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          {resumen && (
+            <span className="truncate text-sm font-medium text-naranja-texto">{resumen}</span>
           )}
+          <ChevronIcon className={`shrink-0 text-muted ${abierto ? "rotate-180" : ""}`} />
         </span>
-        <ChevronIcon className={`text-[#111] transition-transform duration-300 ${abierto ? "rotate-180" : ""}`} />
       </button>
-      <div className={`grid gap-3.5 transition-all duration-300 ${abierto ? "mt-3.5 opacity-100 h-auto visible" : "h-0 opacity-0 invisible overflow-hidden"}`}>
+      <div id={id} hidden={!abierto} className="mt-3 grid gap-3">
         {children}
       </div>
     </section>
@@ -136,25 +136,19 @@ export function FiltersSidebar({
 }: FiltersSidebarProps) {
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
 
-  // Bloquear scroll de fondo cuando el drawer mobile está abierto
+  // Bloquear scroll de fondo y cerrar con Escape cuando la hoja mobile está abierta
   useEffect(() => {
-    if (filtrosAbiertos) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!filtrosAbiertos) return;
+    document.body.style.overflow = "hidden";
+    const alPresionarTecla = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") setFiltrosAbiertos(false);
+    };
+    window.addEventListener("keydown", alPresionarTecla);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", alPresionarTecla);
     };
   }, [filtrosAbiertos]);
-
-  const handleCategoriaToggle = (cat: string) => {
-    if (filtros.categoria === cat) {
-      alCambiarFiltro("categoria", "");
-    } else {
-      alCambiarFiltro("categoria", cat);
-    }
-  };
 
   const cantidadFiltrosActivos = Object.entries(filtros).filter(
     ([key, value]) => key !== "soloStock" && value !== "" && value !== false,
@@ -165,9 +159,8 @@ export function FiltersSidebar({
   );
 
   const contenidoFiltros = (
-    <div className="grid gap-1">
-      {/* ── CATEGORÍA: Zapatillas / Botines ── */}
-      <GrupoPlegable titulo="Categoría" badge={filtros.categoria || undefined}>
+    <div>
+      <GrupoPlegable titulo="Categoría" resumen={filtros.categoria || undefined}>
         <div className="grid grid-cols-2 gap-2">
           {["Zapatillas", "Botines"].map((cat) => {
             const activa = filtros.categoria === cat;
@@ -175,49 +168,28 @@ export function FiltersSidebar({
               <button
                 key={cat}
                 type="button"
-                onClick={() => handleCategoriaToggle(cat)}
-                className={`py-2.5 px-3 text-xs font-black uppercase tracking-widest rounded-[4px] border-2 transition-all duration-200 shadow-[2px_2px_0px_#111] active:translate-y-0.5 active:shadow-[0px_0px_0px_#111] ${
-                  activa
-                    ? "bg-[#FF4500] text-white border-[#111] shadow-[2px_2px_0px_#111]"
-                    : "bg-white text-[#111] border-[#111] hover:bg-[#111] hover:text-white"
-                }`}
+                aria-pressed={activa}
+                onClick={() => alCambiarFiltro("categoria", activa ? "" : cat)}
+                className="talle min-h-11 text-[0.9375rem]"
               >
-                {cat === "Zapatillas" ? "👟 Zapatillas" : "⚽ Botines"}
+                {cat}
               </button>
             );
           })}
         </div>
       </GrupoPlegable>
 
-      {/* ── TALLE (Grilla táctil de botones) ── */}
-      <GrupoPlegable titulo="Talle (AR)" badge={filtros.talle || undefined}>
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-black text-black/50 uppercase tracking-widest">
-            Tocá tu talle
-          </span>
-          {filtros.talle && (
-            <button
-              type="button"
-              onClick={() => alCambiarFiltro("talle", "")}
-              className="text-[10px] font-black uppercase text-[#FF4500] hover:underline"
-            >
-              Quitar talle ({filtros.talle})
-            </button>
-          )}
-        </div>
-        <div className="grid grid-cols-5 sm:grid-cols-4 gap-1.5 max-h-52 overflow-y-auto pr-1 py-0.5">
+      <GrupoPlegable titulo="Talle" resumen={filtros.talle || undefined}>
+        <div className="grid max-h-56 grid-cols-5 gap-1.5 overflow-y-auto p-0.5 sm:grid-cols-4">
           {opciones.talles.map((talle) => {
             const activo = filtros.talle === talle;
             return (
               <button
                 key={talle}
                 type="button"
+                aria-pressed={activo}
                 onClick={() => alCambiarFiltro("talle", activo ? "" : talle)}
-                className={`min-h-9 py-1.5 px-1 text-center text-[11px] font-black rounded-[4px] border-2 transition-all cursor-pointer ${
-                  activo
-                    ? "bg-[#FF4500] text-white border-[#111] shadow-[2px_2px_0px_#111]"
-                    : "bg-white text-[#111] border-[#111] hover:bg-[#111] hover:text-white shadow-[1px_1px_0px_#111]"
-                }`}
+                className="talle min-w-0 text-sm"
               >
                 {talle}
               </button>
@@ -226,11 +198,26 @@ export function FiltersSidebar({
         </div>
       </GrupoPlegable>
 
-      {/* ── MARCA Y TIENDA ── */}
-      <GrupoPlegable
-        titulo="Marca y tienda"
-        badge={filtros.marca || filtros.tienda || undefined}
-      >
+      <GrupoPlegable titulo="Descuento" resumen={filtros.descuentoMinimo ? `${filtros.descuentoMinimo}% o más` : undefined}>
+        <div className="grid grid-cols-2 gap-2">
+          {["50", "40", "30", "20"].map((valor) => {
+            const activo = filtros.descuentoMinimo === valor;
+            return (
+              <button
+                key={valor}
+                type="button"
+                aria-pressed={activo}
+                onClick={() => alCambiarFiltro("descuentoMinimo", activo ? "" : valor)}
+                className="talle min-h-11 text-[0.9375rem]"
+              >
+                {valor}% o más
+              </button>
+            );
+          })}
+        </div>
+      </GrupoPlegable>
+
+      <GrupoPlegable titulo="Marca y tienda" resumen={filtros.marca || filtros.tienda || undefined}>
         {marcasPopularesDisponibles.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {marcasPopularesDisponibles.map((marca) => {
@@ -239,12 +226,9 @@ export function FiltersSidebar({
                 <button
                   key={marca}
                   type="button"
+                  aria-pressed={activa}
                   onClick={() => alCambiarFiltro("marca", activa ? "" : marca)}
-                  className={`px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-[4px] border-2 border-[#111] transition-all ${
-                    activa
-                      ? "bg-[#fbbf24] text-[#111] shadow-[2px_2px_0px_#111]"
-                      : "bg-[#f5f7f6] text-[#111] hover:bg-[#fbbf24]/50"
-                  }`}
+                  className="chip h-9 px-3 text-sm"
                 >
                   {marca}
                 </button>
@@ -254,15 +238,15 @@ export function FiltersSidebar({
         )}
         <GrupoSelect
           id="marca"
-          etiqueta="Todas las marcas"
+          etiqueta="Otras marcas"
           valor={filtros.marca}
           opciones={opciones.marcas}
-          placeholder="Ver todas las marcas..."
+          placeholder="Todas las marcas"
           alCambiarFiltro={alCambiarFiltro}
         />
         <GrupoSelect
           id="tienda"
-          etiqueta="Tienda oficial"
+          etiqueta="Tienda"
           valor={filtros.tienda}
           opciones={opciones.tiendas}
           placeholder="Todas las tiendas"
@@ -270,83 +254,39 @@ export function FiltersSidebar({
         />
       </GrupoPlegable>
 
-      {/* ── PRECIO Y DESCUENTO ── */}
-      <GrupoPlegable
-        titulo="Precio y descuento"
-        badge={filtros.descuentoMinimo ? `+${filtros.descuentoMinimo}%` : undefined}
-      >
-        <div className="grid gap-2">
-          <span className="text-[10px] font-black text-black/50 uppercase tracking-widest">
-            Rebaja destacada
-          </span>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { label: "🔥 +50% OFF", valor: "50" },
-              { label: "⚡ +40% OFF", valor: "40" },
-              { label: "✨ +30% OFF", valor: "30" },
-              { label: "💥 +20% OFF", valor: "20" },
-            ].map((pill) => {
-              const activo = filtros.descuentoMinimo === pill.valor;
-              return (
-                <button
-                  key={pill.valor}
-                  type="button"
-                  onClick={() =>
-                    alCambiarFiltro(
-                      "descuentoMinimo",
-                      activo ? "" : pill.valor,
-                    )
-                  }
-                  className={`py-2 px-2.5 text-center text-[11px] font-black uppercase tracking-wider rounded-[4px] border-2 transition-all duration-200 shadow-[2px_2px_0px_#111] active:translate-y-0.5 active:shadow-[0px_0px_0px_#111] ${
-                    activo
-                      ? "bg-[#FF4500] text-white border-[#111] shadow-[2px_2px_0px_#111]"
-                      : "bg-white text-[#111] border-[#111] hover:bg-[#111] hover:text-white"
-                  }`}
-                >
-                  {pill.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 mt-1">
-          <label className="grid gap-1.5 text-[10px] font-black text-black/50 uppercase tracking-widest">
-            <span>Mínimo ($)</span>
+      <GrupoPlegable titulo="Precio">
+        <div className="grid grid-cols-2 gap-2">
+          <label className="grid gap-1.5 text-sm text-muted">
+            <span>Desde</span>
             <input
               type="number"
+              inputMode="numeric"
+              min={0}
               value={filtros.precioMinimo}
-              onChange={(evento) =>
-                alCambiarFiltro("precioMinimo", evento.target.value)
-              }
-              placeholder="Min ($)"
-              className={`w-full text-xs font-black text-[#111] border-2 border-[#111] px-3 py-2 rounded-[4px] shadow-[2px_2px_0px_#111] focus:outline-none focus:border-[#FF4500] ${
-                filtros.precioMinimo ? "bg-[#bbf7d0] border-[#10b981]" : "bg-white"
-              }`}
+              onChange={(evento) => alCambiarFiltro("precioMinimo", evento.target.value)}
+              placeholder="$ 0"
+              className="campo numeros"
             />
           </label>
-          <label className="grid gap-1.5 text-[10px] font-black text-black/50 uppercase tracking-widest">
-            <span>Máximo ($)</span>
+          <label className="grid gap-1.5 text-sm text-muted">
+            <span>Hasta</span>
             <input
               type="number"
+              inputMode="numeric"
+              min={0}
               value={filtros.precioMaximo}
-              onChange={(evento) =>
-                alCambiarFiltro("precioMaximo", evento.target.value)
-              }
-              placeholder="Max ($)"
-              className={`w-full text-xs font-black text-[#111] border-2 border-[#111] px-3 py-2 rounded-[4px] shadow-[2px_2px_0px_#111] focus:outline-none focus:border-[#FF4500] ${
-                filtros.precioMaximo ? "bg-[#bbf7d0] border-[#10b981]" : "bg-white"
-              }`}
+              onChange={(evento) => alCambiarFiltro("precioMaximo", evento.target.value)}
+              placeholder="Sin límite"
+              className="campo numeros"
             />
           </label>
         </div>
       </GrupoPlegable>
 
-      {/* ── GÉNERO ── */}
-      <GrupoPlegable titulo="Género" badge={filtros.genero || undefined}>
+      <GrupoPlegable titulo="Género" resumen={filtros.genero || undefined}>
         <GrupoSelect
           id="genero"
-          etiqueta="Género"
+          etiqueta="Para"
           valor={filtros.genero}
           opciones={opciones.generos}
           placeholder="Cualquier género"
@@ -356,59 +296,54 @@ export function FiltersSidebar({
     </div>
   );
 
+  const chipsRapidos = [
+    { label: "Zapatillas", key: "categoria" as const, val: "Zapatillas" },
+    { label: "Botines", key: "categoria" as const, val: "Botines" },
+    { label: "50% o más", key: "descuentoMinimo" as const, val: "50" },
+    { label: "40% o más", key: "descuentoMinimo" as const, val: "40" },
+    { label: "Nike", key: "marca" as const, val: "Nike" },
+    { label: "Adidas", key: "marca" as const, val: "Adidas" },
+    { label: "Puma", key: "marca" as const, val: "Puma" },
+    { label: "New Balance", key: "marca" as const, val: "New Balance" },
+  ];
+
   return (
-    <aside className="filtros lg:sticky lg:top-[116px] lg:self-start lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {/* ── BARRA COMPACTA MOBILE / TABLET (< lg) ── */}
-      <div className="lg:hidden space-y-2">
-        <div className="flex items-center gap-2 bg-white/90 backdrop-blur-md border border-black/10 p-2 rounded-xl shadow-xs">
+    <aside aria-label="Filtros" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto sin-scrollbar">
+      {/* Barra mobile / tablet */}
+      <div className="space-y-3 lg:hidden">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            className={`flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 text-xs font-bold rounded-lg border transition-all active:scale-95 touch-manipulation ${
-              cantidadFiltrosActivos > 0
-                ? "bg-[#111] text-white border-black"
-                : "bg-[#f5f7f6] text-[#111] border-black/10 hover:bg-black/5"
-            }`}
+            className={`boton h-11 shrink-0 ${cantidadFiltrosActivos > 0 ? "boton--primario" : "boton--borde"}`}
             onClick={() => setFiltrosAbiertos(true)}
+            aria-haspopup="dialog"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" />
             </svg>
             <span>Filtros</span>
             {cantidadFiltrosActivos > 0 && (
-              <span className="inline-flex items-center justify-center h-4.5 min-w-4.5 px-1 rounded-full bg-[#FF4500] text-white text-[10px] font-black leading-none">
+              <span className="numeros inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-naranja px-1 text-xs font-bold text-tinta">
                 {cantidadFiltrosActivos}
               </span>
             )}
           </button>
 
-          <div className="flex-1 min-w-0">
-            <SortSelect valor={ordenSeleccionado} alCambiar={alCambiarOrden} ocultarEtiqueta={true} />
+          <div className="min-w-0 flex-1">
+            <SortSelect valor={ordenSeleccionado} alCambiar={alCambiarOrden} ocultarEtiqueta />
           </div>
         </div>
 
-        {/* Riel horizontal táctil ultra-fluido en mobile */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {[
-            { label: "👟 Zapatillas", key: "categoria" as const, val: "Zapatillas" },
-            { label: "⚽ Botines", key: "categoria" as const, val: "Botines" },
-            { label: "🔥 +50% OFF", key: "descuentoMinimo" as const, val: "50" },
-            { label: "⚡ +40% OFF", key: "descuentoMinimo" as const, val: "40" },
-            { label: "Nike", key: "marca" as const, val: "Nike" },
-            { label: "Adidas", key: "marca" as const, val: "Adidas" },
-            { label: "Puma", key: "marca" as const, val: "Puma" },
-            { label: "New Balance", key: "marca" as const, val: "New Balance" },
-          ].map((chip) => {
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sin-scrollbar sm:-mx-6 sm:px-6">
+          {chipsRapidos.map((chip) => {
             const activo = filtros[chip.key] === chip.val;
             return (
               <button
                 key={`${chip.key}-${chip.val}`}
                 type="button"
+                aria-pressed={activo}
                 onClick={() => alCambiarFiltro(chip.key, activo ? "" : chip.val)}
-                className={`shrink-0 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all active:scale-95 touch-manipulation cursor-pointer ${
-                  activo
-                    ? "bg-[#111] text-white border-black"
-                    : "bg-white text-black/80 border-black/10 hover:border-black/30"
-                }`}
+                className="chip"
               >
                 {chip.label}
               </button>
@@ -417,81 +352,64 @@ export function FiltersSidebar({
         </div>
       </div>
 
-      {/* ── DRAWER / BOTTOM SHEET FULLSCREEN MOBILE (< lg) ── */}
+      {/* Hoja inferior mobile */}
       {filtrosAbiertos && (
-        <div className="fixed inset-0 z-[70] lg:hidden flex flex-col bg-black/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-[70] flex flex-col justify-end lg:hidden">
           <div
-            className="flex-1"
+            className="animar-fondo absolute inset-0 bg-tinta/50"
             onClick={() => setFiltrosAbiertos(false)}
+            aria-hidden="true"
           />
-          <div className="bg-white border-t border-black/15 rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl animate-fade-in">
-            {/* Cabecera fija del Drawer */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 bg-[#fbfcfb] rounded-t-3xl">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-extrabold uppercase tracking-wider text-[#111]">
-                  Filtros de búsqueda
-                </span>
-                {cantidadFiltrosActivos > 0 && (
-                  <span className="bg-[#111] text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                    {cantidadFiltrosActivos}
-                  </span>
-                )}
-              </div>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-filtros-mobile"
+            className="animar-hoja relative flex max-h-[88vh] flex-col rounded-t-2xl bg-superficie pb-[env(safe-area-inset-bottom)]"
+          >
+            <div className="flex items-center justify-between border-b border-linea px-5 py-3">
+              <h2 id="titulo-filtros-mobile" className="text-lg font-semibold tracking-normal text-tinta">
+                Filtros
+              </h2>
               <button
                 type="button"
                 onClick={() => setFiltrosAbiertos(false)}
-                className="h-8 w-8 flex items-center justify-center rounded-full bg-black/5 hover:bg-black/10 text-sm font-black text-[#111] transition-all"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-tinta hover:bg-hundido"
                 aria-label="Cerrar filtros"
               >
-                ✕
+                <IconoCerrar className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Cuerpo scrollable */}
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-              {contenidoFiltros}
-            </div>
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">{contenidoFiltros}</div>
 
-            {/* Pie fijo con CTA ergonómico */}
-            <div className="p-4 border-t border-black/10 bg-white grid grid-cols-[1fr_2fr] gap-3">
-              <button
-                type="button"
-                onClick={alLimpiarFiltros}
-                className="rounded-xl border border-black/15 bg-[#f5f7f6] px-3 py-3 text-xs font-bold uppercase tracking-wider text-[#111] active:scale-95 transition-all"
-              >
+            <div className="grid grid-cols-[auto_1fr] gap-2 border-t border-linea p-4">
+              <button type="button" onClick={alLimpiarFiltros} className="boton boton--borde">
                 Limpiar
               </button>
-              <button
-                type="button"
-                onClick={() => setFiltrosAbiertos(false)}
-                className="rounded-xl bg-[#111] hover:bg-[#FF4500] px-4 py-3 text-xs font-black uppercase tracking-wider text-white shadow-md active:scale-95 transition-all"
-              >
+              <button type="button" onClick={() => setFiltrosAbiertos(false)} className="boton boton--primario">
                 {typeof totalResultados === "number"
-                  ? `Ver ${totalResultados} ofertas`
-                  : "Aplicar"}
+                  ? `Ver ${totalResultados.toLocaleString("es-AR")} ofertas`
+                  : "Ver ofertas"}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ── SIDEBAR DESKTOP (lg+) ── */}
-      <div className="hidden lg:block bg-white border border-black/10 p-5 sm:p-6 rounded-2xl shadow-sm space-y-4">
-        <div className="flex justify-between items-center pb-2 border-b border-black/8">
-          <span className="text-xs font-black uppercase tracking-wider text-[#111]">Filtros</span>
-          <button
-            type="button"
-            className="text-[10px] font-extrabold uppercase tracking-widest text-[#FF4500] hover:underline"
-            onClick={alLimpiarFiltros}
-          >
-            Limpiar todo
-          </button>
+      {/* Sidebar desktop */}
+      <div className="hidden lg:block">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-semibold tracking-normal text-tinta">Filtros</h2>
+          {cantidadFiltrosActivos > 0 && (
+            <button
+              type="button"
+              className="text-sm font-semibold text-tinta underline decoration-linea-fuerte underline-offset-4 hover:decoration-tinta"
+              onClick={alLimpiarFiltros}
+            >
+              Limpiar todo
+            </button>
+          )}
         </div>
-
-        <div className="pb-2">
-          <SortSelect valor={ordenSeleccionado} alCambiar={alCambiarOrden} />
-        </div>
-
         {contenidoFiltros}
       </div>
     </aside>

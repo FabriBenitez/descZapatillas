@@ -9,41 +9,40 @@ export function FloatingMascot() {
   // Mostrar el botón flotante cuando el usuario scrollea 300px hacia abajo
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
+      if (window.scrollY > 900) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
       }
     };
 
-    window.addEventListener("scroll", toggleVisibility);
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducirMovimiento ? "auto" : "smooth" });
   };
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.button
+          type="button"
           onClick={scrollToTop}
-          initial={{ opacity: 0, y: 30, scale: 0.6 }}
+          initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.6 }}
-          whileHover={{ scale: 1.08, rotate: -5 }}
-          whileTap={{ scale: 0.92 }}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-11 w-11 sm:h-16 sm:w-16 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md border border-black/15 shadow-[0_6px_20px_rgba(0,0,0,0.15)] transition-all p-1.5 touch-manipulation cursor-pointer"
+          exit={{ opacity: 0, y: 16, scale: 0.9 }}
+          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          whileTap={{ scale: 0.94 }}
+          className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-linea bg-superficie p-1.5 shadow-[0_1px_2px_rgba(23,24,28,0.06),0_8px_24px_rgba(23,24,28,0.12)] sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
           aria-label="Volver arriba"
         >
           <img 
             src="/img/mascota-flecha.png" 
-            alt="Volver arriba" 
-            className="h-full w-full object-contain pointer-events-none"
+            alt=""
+            className="pointer-events-none h-full w-full object-contain"
           />
         </motion.button>
       )}

@@ -1,23 +1,26 @@
 import Link from "next/link";
 
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-16 text-white">
-      <section className="w-full max-w-2xl rounded-[2rem] border border-white/10 bg-white/5 p-8 text-center backdrop-blur">
-        <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-acento)]">
-          404
-        </p>
-        <h1 className="mt-4 text-4xl font-black tracking-tight">
-          La pagina que buscaste no existe
-        </h1>
-        <p className="mt-4 text-base leading-7 text-slate-300">
-          Volve al inicio para seguir explorando ofertas de zapatillas y comparar
-          precios entre tiendas.
-        </p>
-        <Link href="/" className="boton mt-8 justify-center">
-          Ir al inicio
-        </Link>
-      </section>
-    </main>
+    <>
+      <Header />
+      <main id="contenido" className="flex-1 py-16 sm:py-24">
+        <div className="contenedor flex flex-col items-center text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/mascota-triste.png" alt="" width={140} height={144} className="h-36 w-36 object-contain" />
+          <h1 className="titulo-display mt-6 max-w-[18ch] text-4xl text-tinta">Esta página no existe</h1>
+          <p className="mt-3 max-w-md text-base text-muted">
+            Puede que el enlace esté mal escrito o que la página se haya movido.
+          </p>
+          <Link href="/" className="boton boton--primario mt-8 rounded-full px-6">
+            Volver al inicio
+          </Link>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

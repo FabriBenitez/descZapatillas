@@ -11,17 +11,14 @@ export function SimilarProducts({ productos }: SimilarProductsProps) {
   }
 
   return (
-    <section className="productos-similares mt-2 sm:mt-4">
-      <div className="mb-4 sm:mb-6">
-        <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tighter text-[#111]">Zapatillas similares</h2>
-        <p className="text-xs font-bold leading-relaxed text-black/50 mt-1 uppercase tracking-wide">
-          Relacionadas por marca, rango de precio, categoría y afinidad general del modelo.
-        </p>
+    <section aria-labelledby="titulo-similares">
+      <h2 id="titulo-similares" className="titulo-seccion text-xl text-tinta sm:text-2xl">
+        Te pueden interesar
+      </h2>
+      <p className="mt-1 text-[0.9375rem] text-muted">Ofertas parecidas por marca, precio y tipo de modelo.</p>
+      <div className="mt-5">
+        <ProductList productos={productos} cantidadPrioritaria={2} />
       </div>
-      <ProductList
-        productos={productos}
-        cantidadPrioritaria={2}
-      />
     </section>
   );
 }
