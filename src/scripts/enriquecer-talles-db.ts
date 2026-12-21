@@ -7,7 +7,7 @@ import type { Producto } from "../types/producto";
 
 // Mapeo de tiendas a plataforma de talles
 const PLATAFORMAS_POR_TIENDA: Record<string, PlataformaDetalleTalles> = {
-  solodeportes: "magento",
+  // solodeportes y dionysos bloquean a GitHub: sus talles los trae `npm run scrape:local` desde la PC
   opensports: "magento",
   tripstore: "magento",
   dexter: "demandware",
@@ -15,7 +15,6 @@ const PLATAFORMAS_POR_TIENDA: Record<string, PlataformaDetalleTalles> = {
   moov: "demandware",
   underarmour: "demandware",
   newbalance: "demandware",
-  dionysos: "digitalsport",
   vans: "grimoldi",
   puma: "puma",
 };
