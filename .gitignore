@@ -54,3 +54,4 @@ count-non-sneakers.js
 remove-*.js
 search_solo.js
 
+/scripts/scrape-local.log

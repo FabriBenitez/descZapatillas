@@ -6,6 +6,7 @@ import { obtenerTodasLasOfertasGrid } from "../lib/connectors/grid";
 import { obtenerTodasLasOfertasDexter } from "../lib/connectors/dexter";
 import { obtenerTodasLasOfertasTiendasExternas } from "../lib/connectors/tiendas-externas";
 import { catalogosActivos, recorrerCatalogo, tiendasSinCatalogo, type MetricasCatalogo } from "../lib/connectors/catalogo";
+import { leerOfertasLocales } from "../lib/ofertas-locales";
 import type { Producto } from "../types/producto";
 import { normalizarMarca, normalizarTallesArray, normalizarTalleUnico, normalizarCategoria, normalizarColor, normalizarGenero, inferirSubcategoria, esCalzadoPermitido } from "../lib/formato";
 
@@ -147,7 +148,8 @@ async function runScrape() {
     // Recorrido completo de los listados oficiales de calzado y ofertas de cada tienda
     // (ver src/lib/connectors/catalogo.ts). Reemplaza las búsquedas por palabra clave,
     // que dejaban afuera productos por topes de páginas y cortes tempranos.
-    const catalogos = catalogosActivos(tiendaFiltro);
+    // Las tiendas que bloquean a GitHub las trae `npm run scrape:local` desde una PC.
+    const catalogos = catalogosActivos(tiendaFiltro, { excluirLocales: true });
     console.log(`🧭 Modo catálogo completo: ${catalogos.length} tienda(s)`);
     const metricas: MetricasCatalogo[] = [];
     for (const cfg of catalogos) {
@@ -236,6 +238,19 @@ async function runScrape() {
   const todosLosFrescos = promesas.flatMap((respuesta) =>
     respuesta.status === "fulfilled" ? respuesta.value : [],
   );
+
+  // Sumar las ofertas traídas desde una PC (si son recientes)
+  let tiendasLocalesIncompletas = new Set<string>();
+  const locales = usarCatalogo ? await leerOfertasLocales() : null;
+  if (locales) {
+    const completas = new Set(locales.tiendasCompletas);
+    const aSumar = locales.productos.filter((p) => !tiendaFiltro || p.storeSlug === tiendaFiltro);
+    todosLosFrescos.push(...aSumar);
+    tiendasLocalesIncompletas = new Set(aSumar.map((p) => p.storeSlug).filter((slug) => !completas.has(slug)));
+    console.log(`📥 Ofertas locales (${locales.generadoEn}): ${aSumar.length} de ${[...new Set(aSumar.map((p) => p.storeName))].join(", ")}`);
+  } else if (usarCatalogo) {
+    console.log("ℹ️ Sin ofertas locales recientes (Solo Deportes / Dionysos). Correr `npm run scrape:local -- --push` desde una PC.");
+  }
 
   const productosFrescos = todosLosFrescos
     .filter((p) => p.discount >= 1 && p.discount <= 100 && esCalzadoPermitido(p.name, p.category))
@@ -427,6 +442,8 @@ async function runScrape() {
   const tiendasProcesadas = new Set(
     productosFrescos.filter((p) => p.storeSlug).map((p) => p.storeSlug),
   );
+  // Una tienda local que se recorrió con errores no cuenta como procesada: no borramos sus productos viejos
+  for (const slug of tiendasLocalesIncompletas) tiendasProcesadas.delete(slug);
 
   for (const [id, prod] of todosLosProductos.entries()) {
     let eliminarDefinitivamente = false;
