@@ -82,19 +82,19 @@ export default async function ProductoPage({ params }: ProductoPageProps) {
           <nav aria-label="Ruta de navegación" className="text-sm text-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link href="/" className="hover:text-tinta">
+                <Link href="/" className="inline-block py-1 hover:text-tinta">
                   Inicio
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/comparador" className="hover:text-tinta">
+                <Link href="/comparador" className="inline-block py-1 hover:text-tinta">
                   Ofertas
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`/comparador?marca=${encodeURIComponent(productoBase.brand)}`} className="hover:text-tinta">
+                <Link href={`/comparador?marca=${encodeURIComponent(productoBase.brand)}`} className="inline-block py-1 hover:text-tinta">
                   {productoBase.brand}
                 </Link>
               </li>

@@ -77,22 +77,23 @@ export function ProductCard({
           className="object-contain p-3 mix-blend-multiply transition-transform duration-500 ease-[var(--ease-salida)] group-hover:scale-[1.04] motion-reduce:transition-none"
         />
 
+        <span className="absolute bottom-2 right-2 z-10">
+          <StoreLogo storeName={producto.storeName} />
+        </span>
+
         <span className="tag-descuento absolute left-2 top-2.5">
           −{formatearPorcentaje(producto.discount)}
         </span>
 
-        {esMejorOferta && (
-          <span className="sticker absolute bottom-2 left-2 rotate-2 bg-cereza px-2 py-0 text-xs text-white">
+        {esMejorOferta && !esLista && (
+          <span className="sticker absolute bottom-2 left-2 rotate-2 max-[419px]:hidden bg-cereza px-2 py-0 text-xs text-white">
             Top descuento
           </span>
         )}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-[0.8125rem] text-muted">{producto.brand}</p>
-          <StoreLogo storeName={producto.storeName} />
-        </div>
+        <p className="truncate text-[0.8125rem] text-muted">{producto.brand}</p>
 
         <h3 className="line-clamp-2 text-[0.9375rem] font-medium leading-snug tracking-normal text-tinta">
           {producto.name}
@@ -100,14 +101,14 @@ export function ProductCard({
 
         <div className="numeros mt-auto pt-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <p className="text-lg font-extrabold leading-tight tracking-tight text-tinta sm:text-xl">
+            <p className="text-base font-extrabold leading-tight tracking-tight text-tinta min-[360px]:text-lg sm:text-xl">
               {formatearPrecio(producto.price)}
             </p>
             <p className="text-[0.8125rem] text-muted line-through">
               {formatearPrecio(producto.listPrice)}
             </p>
           </div>
-          <p className="mt-0.5 truncate text-[0.8125rem] font-bold text-verde">
+          <p className="mt-0.5 text-[0.8125rem] font-bold leading-snug text-verde">
             Ahorrás {formatearPrecio(calcularAhorro(producto))}
           </p>
         </div>

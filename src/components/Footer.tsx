@@ -23,19 +23,19 @@ export function Footer() {
 
         <nav aria-label="Navegación" className="text-[0.9375rem]">
           <p className="font-semibold text-white">Navegación</p>
-          <ul className="mt-3 space-y-2 text-white/75">
+          <ul className="mt-2 space-y-1 text-white/75">
             <li>
-              <Link href="/" className="transition-colors hover:text-coral">
+              <Link href="/" className="inline-block py-1 transition-colors hover:text-coral">
                 Inicio
               </Link>
             </li>
             <li>
-              <Link href="/comparador" className="transition-colors hover:text-coral">
+              <Link href="/comparador" className="inline-block py-1 transition-colors hover:text-coral">
                 Todas las ofertas
               </Link>
             </li>
             <li>
-              <Link href="/#ofertas" className="transition-colors hover:text-coral">
+              <Link href="/#ofertas" className="inline-block py-1 transition-colors hover:text-coral">
                 Descuentos de hoy
               </Link>
             </li>
@@ -44,9 +44,9 @@ export function Footer() {
 
         <div className="text-[0.9375rem]">
           <p className="font-semibold text-white">Contacto</p>
-          <ul className="mt-3 space-y-2 text-white/75">
+          <ul className="mt-2 space-y-1 text-white/75">
             <li>
-              <a href="mailto:hola@pisandoofertas.com" className="break-all transition-colors hover:text-coral">
+              <a href="mailto:hola@pisandoofertas.com" className="inline-block break-all py-1 transition-colors hover:text-coral">
                 hola@pisandoofertas.com
               </a>
             </li>

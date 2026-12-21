@@ -58,7 +58,7 @@ export function HeroSearch({
             {`${cantidadProductos.toLocaleString("es-AR")} ofertas hoy`}
           </p>
 
-          <h1 className="titulo-display mt-5 text-[4.25rem] sm:text-[7rem] lg:text-[8.5rem]">
+          <h1 className="titulo-display mt-5 text-[clamp(3.5rem,17vw,7rem)] lg:text-[clamp(5.75rem,8.4vw,8.5rem)]">
             <span className="block">Pisá fuerte,</span>
             <span className="block">
               pagá{" "}
@@ -155,7 +155,7 @@ export function HeroSearch({
 
         <div className="relative mx-auto w-full max-w-[440px] lg:mx-0">
           {/* Mascota con globo de diálogo */}
-          <div className="pointer-events-none absolute -top-6 right-0 z-20 flex w-40 flex-col items-end sm:-top-10 sm:w-52 lg:-right-6">
+          <div className="pointer-events-none absolute -top-6 right-0 z-20 flex w-40 flex-col items-end sm:-top-10 sm:w-52 xl:-right-6">
             <p className="globo rotate-2 text-sm sm:text-base">¡Yo busco, vos ahorrás!</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

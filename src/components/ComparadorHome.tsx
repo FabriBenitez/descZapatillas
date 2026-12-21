@@ -110,9 +110,9 @@ export function ComparadorHome({
               <button
                 type="button"
                 onClick={() => irConFiltroDirecto("categoria", "Zapatillas")}
-                className="grano group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[26px] border-2 border-tinta bg-petroleo p-6 text-left text-white transition-transform duration-200 ease-[var(--ease-salida)] active:scale-[0.98] sm:min-h-64 sm:p-8"
+                className="@container grano group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[26px] border-2 border-tinta bg-petroleo p-6 text-left text-white transition-transform duration-200 ease-[var(--ease-salida)] active:scale-[0.98] sm:min-h-64 sm:p-8"
               >
-                <span className="titulo-display text-6xl sm:text-8xl">Zapatillas</span>
+                <span className="titulo-display text-[min(19cqi,6rem)]">Zapatillas</span>
                 <span className="relative z-10 inline-flex items-center gap-2 font-bold">
                   Ver ofertas
                   <span className="sticker border-2 bg-coral px-2 py-0 text-tinta">→</span>
@@ -129,9 +129,9 @@ export function ComparadorHome({
               <button
                 type="button"
                 onClick={() => irConFiltroDirecto("categoria", "Botines")}
-                className="grano group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[26px] border-2 border-tinta bg-cereza p-6 text-left text-white transition-transform duration-200 ease-[var(--ease-salida)] active:scale-[0.98] sm:min-h-64 sm:p-8"
+                className="@container grano group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[26px] border-2 border-tinta bg-cereza p-6 text-left text-white transition-transform duration-200 ease-[var(--ease-salida)] active:scale-[0.98] sm:min-h-64 sm:p-8"
               >
-                <span className="titulo-display text-6xl sm:text-8xl">Botines</span>
+                <span className="titulo-display text-[min(19cqi,6rem)]">Botines</span>
                 <span className="relative z-10 inline-flex items-center gap-2 font-bold">
                   Ver ofertas
                   <span className="sticker border-2 bg-coral px-2 py-0 text-tinta">→</span>

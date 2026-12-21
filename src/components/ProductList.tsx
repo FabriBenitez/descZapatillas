@@ -21,7 +21,7 @@ interface ProductListProps {
 const ITEMS_PER_PAGE = 48;
 
 export const CLASES_GRILLA =
-  "grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-4";
+  "grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5";
 
 export function ProductList({
   titulo,

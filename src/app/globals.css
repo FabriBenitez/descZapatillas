@@ -41,6 +41,8 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --breakpoint-3xl: 112.5rem;
 }
 
 @layer base {
@@ -124,6 +126,13 @@
   @media (min-width: 640px) {
     .contenedor {
       width: min(100% - 3rem, 1280px);
+    }
+  }
+
+  /* Pantallas muy anchas: más aire y más columnas en vez de una franja angosta */
+  @media (min-width: 112.5rem) {
+    .contenedor {
+      width: min(100% - 8rem, 1560px);
     }
   }
 

@@ -314,7 +314,7 @@ export function FiltersSidebar({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className={`boton h-11 shrink-0 ${cantidadFiltrosActivos > 0 ? "boton--primario" : "boton--borde"}`}
+            className={`boton h-11 shrink-0 max-[359px]:px-3 ${cantidadFiltrosActivos > 0 ? "boton--primario" : "boton--borde"}`}
             onClick={() => setFiltrosAbiertos(true)}
             aria-haspopup="dialog"
           >
