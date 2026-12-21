@@ -14,4 +14,4 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npx tsx src/scripts/auditar-cobertura.ts --sin-modo-normal --referencia=tmp-diag/ref.json
-      - run: npx tsx tmp-diag/pdp.ts
+      - run: npx tsx tmp-diag/pdp.mts
