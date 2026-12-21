@@ -33,6 +33,14 @@ async function main() {
     dbPorTienda.get(p.storeSlug)!.add(p.id);
   }
 
+  // --referencia=archivo.json: base vieja para explicar diferencias (¿la oferta terminó o el bot la pierde?)
+  const referencia = typeof args.referencia === "string" ? (JSON.parse(await fs.readFile(args.referencia, "utf-8")) as Producto[]) : null;
+  const refPorTienda = new Map<string, Producto[]>();
+  for (const p of referencia ?? []) {
+    if (!refPorTienda.has(p.storeSlug)) refPorTienda.set(p.storeSlug, []);
+    refPorTienda.get(p.storeSlug)!.push(p);
+  }
+
   const catalogos = catalogosActivos(typeof args.tienda === "string" ? args.tienda : undefined);
   const filas: Record<string, unknown>[] = [];
   const detalle: Record<string, unknown> = {};
@@ -62,6 +70,17 @@ async function main() {
         fallidas: verdad.metricas.fallidas + normal.metricas.fallidas,
         descartadas: verdad.metricas.descartadasConDescuento,
       });
+      if (referencia) {
+        const todos = new Map(verdad.productos.map((p) => [p.id, p]));
+        const ref = refPorTienda.get(cfg.slug) ?? [];
+        const f = filas[filas.length - 1];
+        f.ref = ref.length;
+        f.refSigueOferta = ref.filter((p) => ofertasWeb.has(p.id)).length;
+        f.refSinDescuento = ref.filter((p) => todos.has(p.id) && !ofertasWeb.has(p.id)).length;
+        const noEncontrado = ref.filter((p) => !todos.has(p.id));
+        f.refNoEncontrado = noEncontrado.length;
+        detalle[`${cfg.slug}:ref`] = noEncontrado.slice(0, 12).map((p) => `${p.id} | ${p.name} | ${p.productUrl}`);
+      }
       detalle[cfg.slug] = {
         metricasVerdad: verdad.metricas,
         metricasNuevo: normal.metricas,
