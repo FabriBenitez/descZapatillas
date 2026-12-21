@@ -72,6 +72,16 @@ Si cargás estas variables en `.env.local`, `src/lib/productos.ts` intentará le
 - `npm run scrape -- --legacy` vuelve al método anterior (búsquedas por marca con tope de páginas).
 - `npx tsx src/scripts/auditar-cobertura.ts` mide cuántas ofertas de calzado muestra cada web y cuántas tiene `productos-db.json` (también se puede correr desde Actions: workflow "Auditoria de cobertura").
 
+### Tiendas que bloquean a GitHub (Solo Deportes, Dionysos)
+
+Estas tiendas rechazan las IPs de servidores, así que se scrapean desde una PC:
+
+```bash
+npm run scrape:local -- --push
+```
+
+Guarda sus ofertas en `src/data/ofertas-locales.json` y hace push; el scraper diario de GitHub las suma mientras tengan menos de 48 h. En Windows se puede programar una vez por día con `scripts/scrape-local.cmd` (el comando `schtasks` está en el propio archivo).
+
 ## Conector Moov
 
 Moov no usa VTEX; usa Salesforce Commerce Cloud / Demandware. El conector consulta la grilla de sale con búsqueda `zapatillas`, parsea el HTML y normaliza al modelo `Producto`.

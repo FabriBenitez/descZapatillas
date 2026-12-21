@@ -56,6 +56,8 @@ export interface ConfigCatalogo {
   busquedas?: string[];
   /** Magento / DigitalSport / Puma / Shopify: URLs de listados a paginar completos */
   listados?: string[];
+  /** La tienda bloquea las IPs de servidores (GitHub Actions): se scrapea desde una PC (npm run scrape:local) */
+  requiereIpLocal?: boolean;
 }
 
 const DW = (
@@ -127,6 +129,7 @@ export const CATALOGOS: ConfigCatalogo[] = [
   },
   {
     slug: "solodeportes",
+    requiereIpLocal: true,
     nombre: "Solo Deportes",
     baseUrl: "https://www.solodeportes.com.ar",
     plataforma: "magento",
@@ -185,6 +188,7 @@ export const CATALOGOS: ConfigCatalogo[] = [
   },
   {
     slug: "dionysos",
+    requiereIpLocal: true,
     nombre: "Dionysos",
     baseUrl: "https://www.digitalsport.com.ar",
     plataforma: "digitalsport",
@@ -715,8 +719,12 @@ export async function recorrerCatalogo(cfg: ConfigCatalogo, { exhaustivo = false
   return { productos: lista, metricas: m };
 }
 
-export function catalogosActivos(slug?: string) {
-  return CATALOGOS.filter((c) => !slug || c.slug === slug);
+export function catalogosActivos(slug?: string, { excluirLocales = false }: { excluirLocales?: boolean } = {}) {
+  return CATALOGOS.filter((c) => (!slug || c.slug === slug) && !(excluirLocales && c.requiereIpLocal && !slug));
+}
+
+export function catalogosLocales() {
+  return CATALOGOS.filter((c) => c.requiereIpLocal);
 }
 
 /** Tiendas configuradas en tiendas-externas que aún no tienen recorrido de catálogo. */
