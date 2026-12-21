@@ -1,21 +1,17 @@
-import type { Metadata } from "next";
-import { Outfit, Syne } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
 
-const outfit = Outfit({
+// Archivo variable: el eje de ancho (wdth) da títulos expandidos con la misma familia del texto
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-archivo",
   display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  display: "swap",
+  axes: ["wdth"],
 });
 
 const urlSitio =
@@ -65,6 +61,10 @@ export const metadata: Metadata = {
 
 import { FloatingMascot } from "@/components/FloatingMascot";
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -73,8 +73,14 @@ export default function RootLayout({
   const hotjarId = process.env.NEXT_PUBLIC_HOTJAR_ID || "371328";
 
   return (
-    <html lang="es" className={`${outfit.variable} ${syne.variable}`}>
+    <html lang="es" className={archivo.variable}>
       <body className="antialiased">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-tinta focus:px-4 focus:py-2 focus:text-white"
+        >
+          Saltar al contenido
+        </a>
         {children}
         <FloatingMascot />
         <Script

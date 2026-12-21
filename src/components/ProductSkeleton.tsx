@@ -1,55 +1,70 @@
-// Skeleton animado para una tarjeta de producto
-export function ProductCardSkeleton() {
+// Esqueletos que copian la forma real de las tarjetas para evitar saltos de layout
+export function ProductCardSkeleton({ vista = "grid" }: { vista?: "grid" | "lista" }) {
+  const esLista = vista === "lista";
   return (
-    <article className="flex h-full flex-col rounded-[20px] sm:rounded-[24px] overflow-hidden border border-[#e2e7e4] bg-white">
-      {/* Imagen */}
-      <div className="aspect-[4/3] sm:aspect-square bg-[#f0f3f1] relative overflow-hidden">
-        <div className="absolute inset-0 skeleton-shine" />
+    <div
+      aria-hidden="true"
+      className={`flex overflow-hidden rounded-xl border border-linea bg-superficie ${
+        esLista ? "flex-row" : "flex-col"
+      }`}
+    >
+      <div className={`skeleton rounded-none ${esLista ? "w-32 shrink-0 sm:w-52" : "aspect-square w-full"}`} />
+      <div className="flex flex-1 flex-col gap-2.5 p-3 sm:p-4">
+        <div className="skeleton h-3 w-16" />
+        <div className="skeleton h-4 w-full" />
+        <div className="skeleton h-4 w-2/3" />
+        <div className="skeleton mt-2 h-6 w-28" />
+        <div className="skeleton h-3 w-20" />
       </div>
-
-      {/* Contenido */}
-      <div className="flex flex-1 flex-col gap-2.5 p-2.5 sm:p-4">
-        {/* Marca */}
-        <div className="h-3 w-16 rounded-full bg-[#e8edea] relative overflow-hidden">
-          <div className="absolute inset-0 skeleton-shine" />
-        </div>
-
-        {/* Nombre */}
-        <div className="space-y-1.5">
-          <div className="h-4 w-full rounded-full bg-[#e8edea] relative overflow-hidden">
-            <div className="absolute inset-0 skeleton-shine" />
-          </div>
-          <div className="h-4 w-3/4 rounded-full bg-[#e8edea] relative overflow-hidden">
-            <div className="absolute inset-0 skeleton-shine" />
-          </div>
-        </div>
-
-        {/* Precios */}
-        <div className="mt-auto space-y-1.5">
-          <div className="h-3 w-20 rounded-full bg-[#e8edea] relative overflow-hidden">
-            <div className="absolute inset-0 skeleton-shine" />
-          </div>
-          <div className="h-6 w-32 rounded-full bg-[#e8edea] relative overflow-hidden">
-            <div className="absolute inset-0 skeleton-shine" />
-          </div>
-        </div>
-
-        {/* Botón */}
-        <div className="h-10 w-full rounded-[14px] bg-[#e8edea] relative overflow-hidden">
-          <div className="absolute inset-0 skeleton-shine" />
-        </div>
-      </div>
-    </article>
+    </div>
   );
 }
 
-// Grid de skeletons que imita el layout real
-export function ProductListSkeleton({ cantidad = 9 }: { cantidad?: number }) {
+export function ProductListSkeleton({
+  cantidad = 8,
+  vista = "grid",
+}: {
+  cantidad?: number;
+  vista?: "grid" | "lista";
+}) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+    <div
+      className={
+        vista === "lista"
+          ? "grid gap-2.5 sm:gap-3"
+          : "grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5"
+      }
+    >
       {Array.from({ length: cantidad }).map((_, i) => (
-        <ProductCardSkeleton key={i} />
+        <ProductCardSkeleton key={i} vista={vista} />
       ))}
+    </div>
+  );
+}
+
+export function FiltrosSkeleton() {
+  return (
+    <div aria-hidden="true" className="panel space-y-6 p-5">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div key={i} className="space-y-3">
+          <div className="skeleton h-4 w-24" />
+          <div className="skeleton h-10 w-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ComparadorSkeleton() {
+  return (
+    <div className="contenedor grid gap-6 py-6 sm:py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="hidden lg:block">
+        <FiltrosSkeleton />
+      </div>
+      <div className="min-w-0 space-y-6">
+        <div className="skeleton h-9 w-64" />
+        <ProductListSkeleton cantidad={8} />
+      </div>
     </div>
   );
 }

@@ -4,7 +4,9 @@ import { useSearchParams } from "next/navigation";
 import { startTransition, useDeferredValue, useState, useEffect, useMemo } from "react";
 
 import { FiltersSidebar } from "@/components/FiltersSidebar";
+import { IconoCerrar } from "@/components/Header";
 import { ProductList } from "@/components/ProductList";
+import { SortSelect } from "@/components/SortSelect";
 import {
   filtrarProductos,
   obtenerOpcionesFiltros,
@@ -59,28 +61,28 @@ function construirResumenFiltros(filtros: FiltrosProductos): EtiquetaFiltroActiv
   const etiquetas: EtiquetaFiltroActivo[] = [];
 
   if (filtros.categoria) {
-    etiquetas.push({ key: "categoria", label: `Categoría: ${filtros.categoria}`, resetVal: "" });
+    etiquetas.push({ key: "categoria", label: filtros.categoria, resetVal: "" });
   }
   if (filtros.talle) {
-    etiquetas.push({ key: "talle", label: `Talle: ${filtros.talle}`, resetVal: "" });
+    etiquetas.push({ key: "talle", label: `Talle ${filtros.talle}`, resetVal: "" });
   }
   if (filtros.marca) {
-    etiquetas.push({ key: "marca", label: `Marca: ${filtros.marca}`, resetVal: "" });
+    etiquetas.push({ key: "marca", label: filtros.marca, resetVal: "" });
   }
   if (filtros.tienda) {
-    etiquetas.push({ key: "tienda", label: `Tienda: ${filtros.tienda}`, resetVal: "" });
+    etiquetas.push({ key: "tienda", label: filtros.tienda, resetVal: "" });
   }
   if (filtros.genero) {
-    etiquetas.push({ key: "genero", label: `Género: ${filtros.genero}`, resetVal: "" });
+    etiquetas.push({ key: "genero", label: filtros.genero, resetVal: "" });
   }
   if (filtros.descuentoMinimo) {
-    etiquetas.push({ key: "descuentoMinimo", label: `Desde ${filtros.descuentoMinimo}% OFF`, resetVal: "" });
+    etiquetas.push({ key: "descuentoMinimo", label: `${filtros.descuentoMinimo}% o más`, resetVal: "" });
   }
   if (filtros.precioMinimo) {
-    etiquetas.push({ key: "precioMinimo", label: `Mín: $${filtros.precioMinimo}`, resetVal: "" });
+    etiquetas.push({ key: "precioMinimo", label: `Desde $${Number(filtros.precioMinimo).toLocaleString("es-AR")}`, resetVal: "" });
   }
   if (filtros.precioMaximo) {
-    etiquetas.push({ key: "precioMaximo", label: `Máx: $${filtros.precioMaximo}`, resetVal: "" });
+    etiquetas.push({ key: "precioMaximo", label: `Hasta $${Number(filtros.precioMaximo).toLocaleString("es-AR")}`, resetVal: "" });
   }
   if (filtros.envioGratis) {
     etiquetas.push({ key: "envioGratis", label: "Envío gratis", resetVal: false });
@@ -261,9 +263,13 @@ export function ComparadorResultados({
     });
   }
 
+  const limpiarFiltros = () => setFiltros({ ...filtrosIniciales, soloStock: true });
+  const cantidad = productosFiltrados.length.toLocaleString("es-AR");
+  const sustantivo = filtros.categoria ? filtros.categoria.toLowerCase() : "zapatillas y botines";
+
   return (
-    <section id="comparador" className="comparador py-3 sm:py-8">
-      <div className="contenedor grid gap-3 sm:gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+    <section id="comparador" className="py-5 sm:py-8">
+      <div className="contenedor grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
         <div className="hidden lg:block">
           <FiltersSidebar
             filtros={filtros}
@@ -271,51 +277,29 @@ export function ComparadorResultados({
             totalResultados={productosFiltrados.length}
             estaActualizando={estaActualizando}
             alCambiarFiltro={actualizarFiltro}
-            alLimpiarFiltros={() => setFiltros({ ...filtrosIniciales, soloStock: true })}
+            alLimpiarFiltros={limpiarFiltros}
             ordenSeleccionado={ordenSeleccionado}
             alCambiarOrden={cambiarOrden}
           />
         </div>
 
-        <div className="comparador__contenido space-y-3 sm:space-y-5">
-          {/* Cabecera compacta con toggle Grilla/Lista integrado */}
-          <div className="border border-black/10 bg-white px-4 py-3 sm:p-5 text-[#111] shadow-xs relative overflow-hidden flex items-center justify-between gap-3 rounded-2xl">
-            <div className="relative z-10 min-w-0">
-              <h1 className="text-base sm:text-2xl font-black uppercase tracking-tight text-[#111] leading-tight truncate">
-                {terminoDiferido ? `Resultados: "${terminoDiferido}"` : "Catálogo de Ofertas"}
+        <div className="min-w-0 space-y-4 sm:space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+            <div className="min-w-0">
+              <h1 className="titulo-seccion truncate text-2xl text-tinta sm:text-[2rem]">
+                {terminoDiferido ? `“${terminoDiferido}”` : "Todas las ofertas"}
               </h1>
-              <p className="text-[11px] sm:text-xs font-semibold text-black/55 mt-0.5">
-                {productosFiltrados.length} {filtros.categoria ? filtros.categoria.toLowerCase() : "zapatillas y botines"} encontrados
+              <p className="numeros mt-1 text-[0.9375rem] text-muted" aria-live="polite">
+                {cargandoCatalogo ? "Cargando catálogo…" : `${cantidad} ${sustantivo} en oferta`}
               </p>
             </div>
 
-            <div className="relative z-10 flex bg-[#f5f7f6] border border-black/10 rounded-xl p-0.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setVistaResultados("grid")}
-                className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${vistaResultados === "grid" ? "bg-white text-[#111] shadow-xs" : "text-black/50 hover:text-black"}`}
-                title="Vista Grilla"
-                aria-label="Vista Grilla"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => setVistaResultados("lista")}
-                className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${vistaResultados === "lista" ? "bg-white text-[#111] shadow-xs" : "text-black/50 hover:text-black"}`}
-                title="Vista Lista"
-                aria-label="Vista Lista"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                </svg>
-              </button>
+            <div className="hidden items-center gap-2 lg:flex">
+              <SortSelect valor={ordenSeleccionado} alCambiar={cambiarOrden} ocultarEtiqueta />
+              <SelectorVista vista={vistaResultados} alCambiar={setVistaResultados} />
             </div>
           </div>
 
-          {/* Barra de filtros mobile + Drawer */}
           <div className="lg:hidden">
             <FiltersSidebar
               filtros={filtros}
@@ -323,39 +307,32 @@ export function ComparadorResultados({
               totalResultados={productosFiltrados.length}
               estaActualizando={estaActualizando}
               alCambiarFiltro={actualizarFiltro}
-              alLimpiarFiltros={() => setFiltros({ ...filtrosIniciales, soloStock: true })}
+              alLimpiarFiltros={limpiarFiltros}
               ordenSeleccionado={ordenSeleccionado}
               alCambiarOrden={cambiarOrden}
             />
           </div>
 
-          {/* Chips interactivos de filtros activos (tocá cualquiera para quitarlo) */}
           {resumenFiltros.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 items-center bg-white border-2 border-[#111] p-2.5 sm:p-3.5 rounded-[8px] shadow-[3px_3px_0px_#111]">
-              <div className="flex flex-wrap gap-1.5">
-                {resumenFiltros.map((filtro, idx) => {
-                  const colors = ["bg-[#E6F0FA]", "bg-[#FFF0EB]", "bg-[#EBF7F0]", "bg-[#FAF5FF]", "bg-[#FEF9C3]"];
-                  const color = colors[idx % colors.length];
-                  return (
-                    <button
-                      key={filtro.key}
-                      type="button"
-                      onClick={() => actualizarFiltro(filtro.key, filtro.resetVal)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border-2 border-[#111] ${color} text-[10px] font-black text-[#111] shadow-[1px_1px_0px_#111] hover:bg-[#FF4500] hover:text-white transition-colors`}
-                      title="Quitar filtro"
-                    >
-                      <span>{filtro.label}</span>
-                      <span className="text-[9px] leading-none">✕</span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {resumenFiltros.map((filtro) => (
+                <button
+                  key={filtro.key}
+                  type="button"
+                  onClick={() => actualizarFiltro(filtro.key, filtro.resetVal)}
+                  className="chip chip--activo h-8 min-h-8 gap-1.5 pl-3 pr-2 text-[0.8125rem]"
+                  aria-label={`Quitar filtro ${filtro.label}`}
+                >
+                  <span>{filtro.label}</span>
+                  <IconoCerrar className="h-3.5 w-3.5 opacity-70" />
+                </button>
+              ))}
               <button
                 type="button"
                 onClick={() => setFiltros(filtrosIniciales)}
-                className="text-[10px] font-black uppercase tracking-widest text-[#FF4500] hover:underline ml-auto px-1"
+                className="h-8 px-2 text-[0.8125rem] font-semibold text-tinta underline decoration-linea-fuerte underline-offset-4 hover:decoration-tinta"
               >
-                Limpiar todo
+                Quitar todos
               </button>
             </div>
           )}
@@ -363,13 +340,52 @@ export function ComparadorResultados({
           <ProductList
             key={`${terminoDiferido}-${productosFiltrados.length}-${ordenSeleccionado}`}
             productos={productosFiltrados}
-            mensajeVacio="Probá cambiando la búsqueda, ampliando el rango de precio o quitando algún filtro puntual."
+            mensajeVacio="Probá con otra búsqueda, un rango de precio más amplio o sacando algún filtro."
             cantidadPrioritaria={4}
             vista={vistaResultados}
             cargando={cargandoCatalogo || estaActualizando}
+            alLimpiarFiltros={resumenFiltros.length > 0 ? () => setFiltros(filtrosIniciales) : undefined}
           />
         </div>
       </div>
     </section>
+  );
+}
+
+function SelectorVista({
+  vista,
+  alCambiar,
+}: {
+  vista: "grid" | "lista";
+  alCambiar: (vista: "grid" | "lista") => void;
+}) {
+  const opciones = [
+    {
+      valor: "grid" as const,
+      etiqueta: "Ver en grilla",
+      icono: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    },
+    { valor: "lista" as const, etiqueta: "Ver en lista", icono: "M4 6h16M4 12h16M4 18h16" },
+  ];
+  return (
+    <div role="group" aria-label="Vista de resultados" className="flex h-11 rounded-[10px] border border-linea-fuerte bg-superficie p-1">
+      {opciones.map((opcion) => (
+        <button
+          key={opcion.valor}
+          type="button"
+          onClick={() => alCambiar(opcion.valor)}
+          aria-pressed={vista === opcion.valor}
+          aria-label={opcion.etiqueta}
+          title={opcion.etiqueta}
+          className={`flex w-9 items-center justify-center rounded-md transition-colors ${
+            vista === opcion.valor ? "bg-tinta text-white" : "text-muted hover:text-tinta"
+          }`}
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={opcion.icono} />
+          </svg>
+        </button>
+      ))}
+    </div>
   );
 }

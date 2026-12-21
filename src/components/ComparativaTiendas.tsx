@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { StoreLogo } from "@/components/StoreLogo";
 import { generarEnlaceAfiliado } from "@/lib/afiliados";
 import { formatearPorcentaje, formatearPrecio } from "@/lib/formato";
@@ -24,118 +23,75 @@ export function ComparativaTiendas({
   const esLaActualMasBarata = productoActual.price <= mejorPrecioGlobal;
 
   return (
-    <section className="comparativa-tiendas mt-6 sm:mt-8 rounded-[8px] border-2 border-[#111] bg-white p-4 sm:p-6 shadow-[4px_4px_0px_#111]">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b-2 border-[#111] pb-3 mb-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🔥</span>
-            <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-[#111]">
-              Comparativa de Precios Multitienda
-            </h2>
-          </div>
-          <p className="text-xs font-bold text-black/60 mt-0.5">
-            Encontramos este mismo modelo en {ofertasTiendas.length + 1} tiendas distintas.
-          </p>
-        </div>
-
-        {esLaActualMasBarata ? (
-          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto bg-[#10b981] text-white text-[11px] font-black uppercase px-3 py-1 rounded-[4px] border border-black shadow-[2px_2px_0px_#111]">
-            🥇 ¡Mejor precio en {productoActual.storeName}!
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto bg-[#FF4500] text-white text-[11px] font-black uppercase px-3 py-1 rounded-[4px] border border-black shadow-[2px_2px_0px_#111]">
-            💡 ¡Hay mejores precios abajo!
-          </span>
-        )}
+    <section aria-labelledby="titulo-comparativa" className="panel p-5 sm:p-7">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+        <h2 id="titulo-comparativa" className="titulo-seccion text-xl text-tinta sm:text-2xl">
+          El mismo modelo en {todasLasOfertas.length} tiendas
+        </h2>
+        <p className="text-[0.9375rem] text-muted">
+          {esLaActualMasBarata
+            ? `${productoActual.storeName} tiene el mejor precio.`
+            : "Hay una tienda con mejor precio."}
+        </p>
       </div>
 
-      <div className="flex flex-col divide-y-2 divide-black/10">
+      <ul className="mt-5 divide-y divide-linea border-t border-linea">
         {todasLasOfertas.map((item) => {
           const esElActual = item.id === productoActual.id;
+          const esLaMasBarata = item.price === mejorPrecioGlobal;
           const diferenciaConActual = productoActual.price - item.price;
           const enlace = generarEnlaceAfiliado(item);
 
           return (
-            <div
+            <li
               key={item.id}
-              className={`py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
-                esElActual ? "bg-[#FFFBEB] -mx-2 sm:-mx-3 px-2 sm:px-3 rounded-[6px]" : "hover:bg-black/[0.02]"
-              }`}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
             >
-              {/* Tienda y Talles */}
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="shrink-0 scale-95">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <StoreLogo storeName={item.storeName} />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-black text-[#111] tracking-wide uppercase">
-                      {item.storeName}
+                  <span className="text-[0.9375rem] font-semibold text-tinta">{item.storeName}</span>
+                  {esLaMasBarata && (
+                    <span className="sticker rotate-[-3deg] border-2 bg-coral px-2 py-0 text-xs text-tinta">
+                      Mejor precio
                     </span>
-                    {esElActual && (
-                      <span className="bg-[#111] text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">
-                        Viendo ahora
-                      </span>
-                    )}
-                    {item.price === mejorPrecioGlobal && !esElActual && (
-                      <span className="bg-[#10b981] text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">
-                        Más barata
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-black/60 font-medium truncate mt-0.5">
-                    {item.sizes && item.sizes.length > 0 ? (
-                      <>Talles: <strong className="text-black font-bold">{item.sizes.join(", ")}</strong></>
-                    ) : (
-                      "Consultar talles en tienda"
-                    )}
-                  </p>
+                  )}
+                  {esElActual && <span className="text-xs text-muted">(estás viendo esta)</span>}
                 </div>
+                <p className="numeros mt-1 truncate text-sm text-muted">
+                  {item.sizes && item.sizes.length > 0 ? `Talles ${item.sizes.join(" · ")}` : "Talles en la tienda"}
+                </p>
               </div>
 
-              {/* Precios y Botón */}
-              <div className="flex items-center justify-between sm:justify-end gap-3.5 shrink-0">
-                <div className="text-left sm:text-right">
-                  <div className="flex items-baseline sm:justify-end gap-2">
-                    <span className="font-mono text-base sm:text-lg font-black text-[#111]">
-                      {formatearPrecio(item.price)}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-black bg-[#10b981] text-white px-1.5 py-0.2 rounded">
-                      -{formatearPorcentaje(item.discount)}
-                    </span>
-                  </div>
-
-                  {diferenciaConActual > 0 && !esElActual && (
-                    <p className="text-[11px] font-black text-[#10b981]">
-                      💥 Ahorrás {formatearPrecio(diferenciaConActual)} más
-                    </p>
-                  )}
-                  {diferenciaConActual < 0 && !esElActual && (
-                    <p className="text-[10px] font-bold text-black/40">
-                      +{formatearPrecio(Math.abs(diferenciaConActual))} más cara
-                    </p>
-                  )}
-                </div>
-
-                {esElActual ? (
-                  <span className="text-xs font-black text-black/40 uppercase tracking-wider py-2 px-3 border border-black/20 rounded-[4px] bg-black/5 text-center">
-                    Oferta actual
+              <div className="numeros text-right">
+                <p className="text-lg font-extrabold tracking-tight text-tinta">
+                  {formatearPrecio(item.price)}
+                  <span className="ml-2 text-sm font-semibold text-oferta-texto">
+                    −{formatearPorcentaje(item.discount)}
                   </span>
-                ) : (
-                  <a
-                    href={enlace}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center bg-[#111] hover:bg-[#FF4500] text-white text-xs font-black uppercase tracking-wider px-3.5 py-2 rounded-[4px] border border-black shadow-[2px_2px_0px_#111] hover:translate-y-[1px] hover:translate-x-[1px] transition-all text-center min-w-[120px]"
-                  >
-                    Ver en {item.storeName} ↗
-                  </a>
+                </p>
+                {!esElActual && diferenciaConActual > 0 && (
+                  <p className="text-sm font-semibold text-verde">{formatearPrecio(diferenciaConActual)} menos</p>
+                )}
+                {!esElActual && diferenciaConActual < 0 && (
+                  <p className="text-sm text-muted">{formatearPrecio(Math.abs(diferenciaConActual))} más</p>
                 )}
               </div>
-            </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <a
+                  href={enlace}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`boton w-full sm:w-auto ${esLaMasBarata ? "boton--oferta border-tinta" : "boton--borde"}`}
+                >
+                  Ir a {item.storeName}
+                </a>
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

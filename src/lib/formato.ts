@@ -238,7 +238,7 @@ export function normalizarColor(color: string) {
     "fucsia": "Fucsia",
     "gris": "Gris",
     "marron": "Marrón",
-    "naranja": "Naranja",
+    "oferta": "Naranja",
     "negro": "Negro",
     "plata": "Plata",
     "plateado": "Plata",

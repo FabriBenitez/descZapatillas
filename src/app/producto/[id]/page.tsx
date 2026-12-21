@@ -77,35 +77,38 @@ export default async function ProductoPage({ params }: ProductoPageProps) {
   return (
     <>
       <Header />
-      <main className="flex-1 pb-6 sm:pb-10">
-        <section className="pt-4 sm:pt-8">
-          <div className="contenedor flex flex-col gap-5 sm:gap-8">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
-              <Link href="/" className="chip">
-                Inicio
-              </Link>
-              <span className="text-[var(--color-muted)]">/</span>
-              <Link href="/comparador" className="chip">
-                Comparador
-              </Link>
-              <span className="text-[var(--color-muted)]">/</span>
-              <span className="chip bg-[var(--color-tinta)] text-white">
-                {productoBase.brand}
-              </span>
-            </div>
+      <main id="contenido" className="flex-1 pb-10 sm:pb-16">
+        <div className="contenedor flex flex-col gap-8 pt-4 sm:gap-10 sm:pt-6">
+          <nav aria-label="Ruta de navegación" className="text-sm text-muted">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link href="/" className="inline-block py-1 hover:text-tinta">
+                  Inicio
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/comparador" className="inline-block py-1 hover:text-tinta">
+                  Ofertas
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={`/comparador?marca=${encodeURIComponent(productoBase.brand)}`} className="inline-block py-1 hover:text-tinta">
+                  {productoBase.brand}
+                </Link>
+              </li>
+            </ol>
+          </nav>
 
-            <ProductDetail producto={productoBase} />
-            <ComparativaTiendas
-              productoActual={productoBase}
-              ofertasTiendas={mismoModeloEnOtrasTiendas}
-            />
-            <PriceHistory producto={productoBase} />
-            
-            {productosSimilares.length > 0 && (
-              <SimilarProducts productos={productosSimilares} />
-            )}
-          </div>
-        </section>
+          <ProductDetail producto={productoBase} />
+
+          <ComparativaTiendas productoActual={productoBase} ofertasTiendas={mismoModeloEnOtrasTiendas} />
+
+          <PriceHistory producto={productoBase} />
+
+          {productosSimilares.length > 0 && <SimilarProducts productos={productosSimilares} />}
+        </div>
       </main>
       <Footer />
     </>

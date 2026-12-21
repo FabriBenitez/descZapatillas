@@ -201,7 +201,8 @@ export function StoreLogo({ storeName }: { storeName: string }) {
     return (
       <span
         title={storeName}
-        className={`inline-flex h-full items-center justify-center rounded-[4px] border border-[#111] px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase leading-none whitespace-nowrap select-none shadow-[1px_1px_0px_#111] ${style.bg} ${style.text} ${style.italic ? "italic" : ""} ${style.tracking ?? "tracking-tight"}`}
+        translate="no"
+        className={`inline-flex h-5 shrink-0 items-center justify-center rounded px-1.5 text-[10px] font-extrabold uppercase leading-none whitespace-nowrap select-none ${style.bg} ${style.text} ${style.italic ? "italic" : ""} ${style.tracking ?? "tracking-tight"}`}
       >
         {style.label}
       </span>
@@ -211,7 +212,8 @@ export function StoreLogo({ storeName }: { storeName: string }) {
   return (
     <span
       title={storeName}
-      className="inline-flex h-full items-center justify-center rounded-[4px] border border-[#111] bg-[#f5f7f6] px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase leading-none text-[#111] truncate max-w-[110px] select-none shadow-[1px_1px_0px_#111]"
+      translate="no"
+      className="inline-flex h-5 max-w-[110px] shrink-0 items-center justify-center truncate rounded border border-linea-fuerte bg-superficie px-1.5 text-[10px] font-extrabold uppercase leading-none text-tinta select-none"
     >
       {storeName}
     </span>

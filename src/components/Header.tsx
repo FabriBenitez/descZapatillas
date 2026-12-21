@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 const categoriasRapidas = [
-  { label: "🔥 +50% OFF", href: "/comparador?descuento=50" },
-  { label: "👟 Zapatillas", href: "/comparador?categoria=Zapatillas" },
-  { label: "⚽ Botines", href: "/comparador?categoria=Botines" },
+  { label: "50% o más", href: "/comparador?descuento=50" },
+  { label: "Zapatillas", href: "/comparador?categoria=Zapatillas" },
+  { label: "Botines", href: "/comparador?categoria=Botines" },
   { label: "Nike", href: "/comparador?marca=Nike" },
   { label: "Adidas", href: "/comparador?marca=Adidas" },
   { label: "Puma", href: "/comparador?marca=Puma" },
@@ -70,42 +70,42 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-black bg-white text-black">
-      <div className="contenedor flex items-center justify-between gap-3 py-3">
+    <header className="sticky top-0 z-50 border-b-2 border-tinta bg-superficie">
+      <div className="contenedor flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 group min-w-0 touch-manipulation"
+          className="flex min-w-0 shrink-0 items-center gap-2"
           onClick={() => setMenuAbierto(false)}
         >
-          <div className="relative h-9 w-9 sm:h-10 sm:w-10 overflow-hidden rounded-lg border-2 border-black bg-[#FF5500] p-0.5 shadow-[2px_2px_0px_#0A0A0A] shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/img/mascota-default.png"
-              alt="Logo Pisando Ofertas"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <span className="flex flex-col leading-none min-w-0">
-            <span className="text-base sm:text-lg font-black tracking-tight text-black uppercase truncate">
-              Pisando Ofertas
-            </span>
-            <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-black/60 tracking-wider uppercase truncate">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#10b981]" />
-              SNEAKER DEALS
-            </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/mascota-default.png"
+            alt=""
+            width={40}
+            height={41}
+            className="h-10 w-10 -rotate-6 object-contain"
+          />
+          <span className="titulo-display text-[1.75rem] leading-none text-tinta" translate="no">
+            Pisando Ofertas
           </span>
         </Link>
 
-        {/* Buscador en Header si no está oculto */}
         {!ocultarBuscador && (
           <form
-            className="hidden md:flex flex-1 max-w-md mx-4"
+            role="search"
+            className="hidden max-w-md flex-1 md:flex"
             onSubmit={enviarBusqueda}
           >
-            <div className="relative flex w-full items-center bg-[#FAFAFA] border-2 border-black rounded-lg overflow-hidden focus-within:border-[#FF5500] shadow-[2px_2px_0px_#0A0A0A]">
+            <label htmlFor="busqueda-header" className="sr-only">
+              Buscar zapatillas
+            </label>
+            <div className="relative w-full">
+              <IconoLupa className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
                 id="busqueda-header"
                 type="search"
+                name="q"
+                autoComplete="off"
                 value={valorBusqueda}
                 onChange={(evento) => {
                   if (alCambiarBusqueda) {
@@ -114,81 +114,82 @@ export function Header({
                     setTerminoLocal(evento.target.value);
                   }
                 }}
-                placeholder="Buscá modelo o marca..."
-                className="w-full bg-transparent py-2 pl-3 pr-8 text-xs font-bold text-black outline-none"
+                placeholder="Buscá modelo o marca…"
+                className="campo h-10 min-h-10 rounded-full border-2 border-tinta pl-9 pr-9 text-[0.9375rem]"
               />
               {valorBusqueda && (
                 <button
                   type="button"
                   onClick={limpiarBusqueda}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-12 text-xs font-bold text-black/40 hover:text-black"
+                  className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-hundido hover:text-tinta"
                 >
-                  ✕
+                  <IconoCerrar className="h-3.5 w-3.5" />
                 </button>
               )}
-              <button
-                type="submit"
-                className="h-full px-3.5 bg-black text-white hover:bg-[#FF5500] text-xs font-black uppercase transition-colors"
-              >
-                Buscar
-              </button>
             </div>
           </form>
         )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <Link
             href="/comparador"
-            className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-lg border-2 border-black bg-[#FF5500] hover:bg-black hover:text-white text-white px-3.5 sm:px-4 text-xs font-black uppercase tracking-wider transition-all active:translate-y-0.5 shadow-[2px_2px_0px_#0A0A0A] touch-manipulation"
+            className="boton boton--primario hidden h-10 min-h-10 border-tinta px-5 sm:inline-flex"
           >
-            <span>Catálogo</span>
-            <span aria-hidden="true">→</span>
+            Catálogo
           </Link>
           <button
             type="button"
-            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-black bg-white text-black active:translate-y-0.5 shadow-[2px_2px_0px_#0A0A0A] touch-manipulation"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-tinta transition-colors hover:bg-hundido md:hidden"
             onClick={() => setMenuAbierto(!menuAbierto)}
             aria-expanded={menuAbierto}
+            aria-controls="menu-mobile"
             aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2.5}
-                d={menuAbierto ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                strokeWidth={2}
+                d={menuAbierto ? "M6 18L18 6M6 6l12 12" : "M4 7h16M4 12h16M4 17h16"}
               />
             </svg>
           </button>
         </div>
       </div>
 
-      {/* Menú Mobile Desplegable */}
       {menuAbierto && (
-        <div className="md:hidden border-t border-black/10 bg-white/95 backdrop-blur-md px-4 py-4 space-y-3 shadow-xl">
-          {!ocultarBuscador && (
-            <form onSubmit={enviarBusqueda} className="pb-2">
-              <input
-                type="search"
-                value={valorBusqueda}
-                onChange={(e) => alCambiarBusqueda ? alCambiarBusqueda(e.target.value) : setTerminoLocal(e.target.value)}
-                placeholder="Buscar modelo, marca o talle..."
-                className="w-full bg-[#f0f3f1] border border-black/10 rounded-xl py-2 px-3 text-xs font-medium text-[#111] outline-none"
-              />
-            </form>
-          )}
+        <div id="menu-mobile" className="border-t border-linea bg-superficie md:hidden">
+          <div className="contenedor space-y-4 py-4">
+            {!ocultarBuscador && (
+              <form role="search" onSubmit={enviarBusqueda} className="relative">
+                <label htmlFor="busqueda-menu" className="sr-only">
+                  Buscar zapatillas
+                </label>
+                <IconoLupa className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <input
+                  id="busqueda-menu"
+                  type="search"
+                  name="q"
+                  autoComplete="off"
+                  value={valorBusqueda}
+                  onChange={(e) =>
+                    alCambiarBusqueda ? alCambiarBusqueda(e.target.value) : setTerminoLocal(e.target.value)
+                  }
+                  placeholder="Buscá modelo, marca o talle…"
+                  className="campo rounded-full bg-papel pl-9"
+                />
+              </form>
+            )}
 
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-black/40">
-              Accesos Rápidos
-            </span>
-            <div className="flex flex-wrap gap-1.5">
+            <nav aria-label="Accesos rápidos" className="flex flex-wrap gap-2">
+              <Link
+                href="/comparador"
+                onClick={() => setMenuAbierto(false)}
+                className="chip chip--activo"
+              >
+                Ver todo el catálogo
+              </Link>
               {categoriasRapidas.map((cat) => (
                 <Link
                   key={cat.label}
@@ -199,15 +200,32 @@ export function Header({
                     }
                     setMenuAbierto(false);
                   }}
-                  className="inline-flex items-center rounded-lg border border-black/10 bg-[#f5f7f6] px-2.5 py-1.5 text-xs font-bold text-[#111] hover:bg-[#FF4500] hover:text-white transition-colors"
+                  className="chip"
                 >
                   {cat.label}
                 </Link>
               ))}
-            </div>
+            </nav>
           </div>
         </div>
       )}
     </header>
+  );
+}
+
+export function IconoLupa({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path strokeLinecap="round" d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+export function IconoCerrar({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.25} aria-hidden="true">
+      <path strokeLinecap="round" d="M6 6l12 12M18 6 6 18" />
+    </svg>
   );
 }
