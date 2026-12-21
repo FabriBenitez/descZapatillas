@@ -80,7 +80,7 @@ Estas tiendas rechazan las IPs de servidores, así que se scrapean desde una PC:
 npm run scrape:local -- --push
 ```
 
-Guarda sus ofertas en `src/data/ofertas-locales.json` y hace push; el scraper diario de GitHub las suma mientras tengan menos de 48 h. En Windows se puede programar una vez por día con `scripts/scrape-local.cmd` (el comando `schtasks` está en el propio archivo).
+Guarda sus ofertas en `src/data/ofertas-locales.json` y hace push; el scraper diario de GitHub las suma mientras tengan menos de 48 h. En Windows se programa con `powershell -ExecutionPolicy Bypass -File scripts\programar-scrape-local.ps1`: corre a las 02:00 o, si la PC estaba apagada, apenas se prende. Cada push de ese archivo dispara el scraper de GitHub, así la web se actualiza enseguida. Si la PC no corre por varios días, las ofertas de esas tiendas no se borran (quedan como estaban).
 
 ## Conector Moov
 

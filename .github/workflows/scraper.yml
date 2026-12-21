@@ -5,6 +5,16 @@ on:
     # Corre 1 vez al día a las 06:00 UTC (03:00 AM Argentina) para cuidar la cuota de builds y caché CDN de Vercel
     - cron: '0 6 * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente desde GitHub
+  push:
+    # Cuando la PC sube ofertas de Solo Deportes / Dionysos (npm run scrape:local -- --push),
+    # se corre enseguida para que la web se actualice sin esperar al día siguiente.
+    branches: [main]
+    paths: ['src/data/ofertas-locales.json']
+
+# Nunca dos corridas a la vez (se pisarían al commitear productos-db.json)
+concurrency:
+  group: scraper-diario
+  cancel-in-progress: false
 
 jobs:
   scrape:
