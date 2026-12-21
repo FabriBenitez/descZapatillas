@@ -22,7 +22,7 @@ function TallesResumen({ producto }: { producto: Producto }) {
 
   if (ultimoTalle) {
     return (
-      <span className="inline-flex items-center rounded-md bg-aviso-suave px-1.5 py-0.5 text-xs font-semibold text-aviso">
+      <span className="inline-flex items-center rounded-full bg-oferta-suave px-2 py-0.5 text-xs font-bold text-cereza">
         Queda talle {ultimoTalle}
       </span>
     );
@@ -56,13 +56,13 @@ export function ProductCard({
     <Link
       href={hrefProducto}
       prefetch={false}
-      className={`group relative flex h-full min-w-0 overflow-hidden rounded-xl border bg-superficie transition-colors duration-150 hover:border-linea-fuerte ${
-        esMejorOferta ? "border-tinta" : "border-linea"
+      className={`group relative flex h-full min-w-0 overflow-hidden rounded-[20px] border-2 border-tinta bg-superficie transition-[transform,box-shadow] duration-200 ease-[var(--ease-salida)] hover:-translate-y-1 hover:shadow-[0_3px_0_var(--color-tinta)] motion-reduce:transition-none ${
+        esMejorOferta ? "ring-4 ring-coral/60" : ""
       } ${esLista ? "flex-row" : "flex-col"}`}
     >
       <div
         className={`relative shrink-0 overflow-hidden bg-hundido ${
-          esLista ? "w-32 sm:w-52" : "aspect-square w-full"
+          esLista ? "w-32 border-r-2 border-tinta sm:w-52" : "aspect-square w-full border-b-2 border-tinta"
         }`}
       >
         <ProductImage
@@ -77,13 +77,13 @@ export function ProductCard({
           className="object-contain p-3 mix-blend-multiply transition-transform duration-500 ease-[var(--ease-salida)] group-hover:scale-[1.04] motion-reduce:transition-none"
         />
 
-        <span className="tag-descuento absolute left-2 top-2">
+        <span className="tag-descuento absolute left-2 top-2.5">
           −{formatearPorcentaje(producto.discount)}
         </span>
 
         {esMejorOferta && (
-          <span className="absolute bottom-2 left-2 rounded-md bg-tinta px-1.5 py-0.5 text-xs font-semibold text-white">
-            Mayor descuento
+          <span className="sticker absolute bottom-2 left-2 rotate-2 bg-cereza px-2 py-0 text-xs text-white">
+            Top descuento
           </span>
         )}
       </div>
@@ -107,12 +107,12 @@ export function ProductCard({
               {formatearPrecio(producto.listPrice)}
             </p>
           </div>
-          <p className="mt-0.5 truncate text-[0.8125rem] font-semibold text-verde">
+          <p className="mt-0.5 truncate text-[0.8125rem] font-bold text-verde">
             Ahorrás {formatearPrecio(calcularAhorro(producto))}
           </p>
         </div>
 
-        <div className="flex min-w-0 items-center gap-2 border-t border-linea pt-2 text-[0.8125rem]">
+        <div className="flex min-w-0 items-center gap-2 border-t-2 border-dashed border-linea pt-2 text-[0.8125rem]">
           <TallesResumen producto={producto} />
           {producto.freeShipping && (
             <span className="ml-auto shrink-0 text-xs font-medium text-muted">Envío gratis</span>

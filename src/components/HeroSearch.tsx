@@ -26,6 +26,15 @@ interface HeroSearchProps {
 const busquedasSugeridas = ["Air Force", "Samba", "Campus", "Dunk", "Suede", "Gel", "574"];
 const TALLES_HERO = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
 
+// Cada letra de "MENOS" es un sticker recortado: colores e inclinaciones fijas (nada aleatorio)
+const LETRAS_MENOS = [
+  { letra: "M", fondo: "bg-coral text-tinta", giro: "-rotate-6" },
+  { letra: "E", fondo: "bg-white text-petroleo", giro: "rotate-3" },
+  { letra: "N", fondo: "bg-cereza text-white", giro: "-rotate-2" },
+  { letra: "O", fondo: "bg-white text-cereza", giro: "rotate-6" },
+  { letra: "S", fondo: "bg-coral text-tinta", giro: "-rotate-3" },
+];
+
 export function HeroSearch({
   terminoBusqueda,
   alCambiarBusqueda,
@@ -42,20 +51,30 @@ export function HeroSearch({
   }
 
   return (
-    <section className="border-b border-linea bg-hero">
-      <div className="contenedor grid items-center gap-10 py-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 lg:py-16">
-        <div className="min-w-0">
-          <h1 className="titulo-display max-w-[16ch] text-[2.375rem] text-tinta sm:text-6xl lg:text-[4rem]">
-            Zapatillas y botines en oferta, en un solo lugar.
+    <section className="grano relative overflow-hidden bg-hero text-white">
+      <div className="contenedor relative grid items-center gap-10 pb-14 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 lg:pb-20 lg:pt-16">
+        <div className="relative z-10 min-w-0">
+          <p className="sticker numeros -rotate-2 bg-coral text-sm text-tinta">
+            {`${cantidadProductos.toLocaleString("es-AR")} ofertas hoy`}
+          </p>
+
+          <h1 className="titulo-display mt-5 text-[4.25rem] sm:text-[7rem] lg:text-[8.5rem]">
+            <span className="block">Pisá fuerte,</span>
+            <span className="block">
+              pagá{" "}
+              <span className="letras-recortadas align-top" aria-label="menos">
+                {LETRAS_MENOS.map(({ letra, fondo, giro }, i) => (
+                  <span key={i} aria-hidden="true" className={`${fondo} ${giro}`}>
+                    {letra}
+                  </span>
+                ))}
+              </span>
+            </span>
           </h1>
 
-          <p className="mt-4 max-w-[52ch] text-base text-muted sm:mt-5 sm:text-lg">
-            Revisamos todos los días{" "}
-            <strong className="numeros font-semibold text-tinta">
-              {cantidadProductos.toLocaleString("es-AR")} ofertas
-            </strong>{" "}
-            de {cantidadMarcas} marcas en {cantidadTiendas} tiendas oficiales de Argentina. Elegí tu talle y
-            mirá dónde está más barato.
+          <p className="mt-6 max-w-[46ch] text-base text-white/85 sm:text-lg">
+            Juntamos las zapatillas y botines en oferta de {cantidadMarcas} marcas y {cantidadTiendas} tiendas
+            oficiales. Buscá tu modelo, elegí tu talle y mirá dónde está más barato.
           </p>
 
           <form
@@ -80,7 +99,7 @@ export function HeroSearch({
                 value={terminoBusqueda}
                 onChange={(evento) => alCambiarBusqueda(evento.target.value)}
                 placeholder="Samba, Air Force…"
-                className="campo h-13 rounded-full bg-superficie pl-12 pr-10 text-base sm:h-14"
+                className="campo h-14 rounded-full border-2 border-tinta bg-superficie pl-12 pr-10 text-base"
               />
               {terminoBusqueda && (
                 <button
@@ -93,19 +112,19 @@ export function HeroSearch({
                 </button>
               )}
             </div>
-            <button type="submit" className="boton boton--primario h-13 shrink-0 rounded-full px-6 sm:h-14 sm:px-8">
+            <button type="submit" className="boton boton--oferta h-14 shrink-0 border-tinta px-6 sm:px-8">
               Buscar
             </button>
           </form>
 
-          <div className="mt-3 flex max-w-xl items-center gap-x-1 gap-y-1 overflow-x-auto sin-scrollbar text-[0.9375rem]">
-            <span className="shrink-0 pr-1 text-muted">Lo más buscado:</span>
+          <div className="mt-3 flex max-w-xl items-center gap-x-1 overflow-x-auto sin-scrollbar text-[0.9375rem]">
+            <span className="shrink-0 pr-1 text-white/70">Lo más buscado:</span>
             {busquedasSugeridas.map((sugerencia) => (
               <button
                 key={sugerencia}
                 type="button"
                 onClick={() => buscarSugerencia(sugerencia)}
-                className="shrink-0 rounded-md px-1.5 py-1 font-medium text-tinta underline decoration-linea-fuerte underline-offset-4 transition-colors hover:decoration-tinta"
+                className="shrink-0 rounded-md px-1.5 py-1 font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-coral"
               >
                 {sugerencia}
               </button>
@@ -114,20 +133,16 @@ export function HeroSearch({
 
           {irConFiltroDirecto && (
             <div className="mt-8 max-w-xl">
-              <p id="talle-hero" className="text-[0.9375rem] font-semibold text-tinta">
+              <p id="talle-hero" className="font-bold text-white">
                 ¿Qué talle usás?
               </p>
-              <div
-                role="group"
-                aria-labelledby="talle-hero"
-                className="mt-2.5 grid grid-cols-5 gap-1.5 sm:grid-cols-10"
-              >
+              <div role="group" aria-labelledby="talle-hero" className="mt-2.5 grid grid-cols-5 gap-1.5 sm:grid-cols-10">
                 {TALLES_HERO.map((talle) => (
                   <button
                     key={talle}
                     type="button"
                     onClick={() => irConFiltroDirecto("talle", talle)}
-                    className="talle"
+                    className="talle border-white/35 bg-white/10 text-white hover:border-white hover:bg-white hover:text-tinta"
                     aria-label={`Ver ofertas en talle ${talle}`}
                   >
                     {talle}
@@ -138,49 +153,65 @@ export function HeroSearch({
           )}
         </div>
 
-        {ofertaDestacada && (
-          <Link
-            href={`/producto/${ofertaDestacada.id}`}
-            prefetch={false}
-            className="group block min-w-0 overflow-hidden rounded-2xl border border-linea bg-papel transition-colors hover:border-linea-fuerte"
-          >
-            <div className="flex items-center justify-between gap-3 px-5 pt-4">
-              <p className="text-[0.9375rem] font-semibold text-tinta">El mayor descuento de hoy</p>
-              <StoreLogo storeName={ofertaDestacada.storeName} />
-            </div>
+        <div className="relative mx-auto w-full max-w-[440px] lg:mx-0">
+          {/* Mascota con globo de diálogo */}
+          <div className="pointer-events-none absolute -top-6 right-0 z-20 flex w-40 flex-col items-end sm:-top-10 sm:w-52 lg:-right-6">
+            <p className="globo rotate-2 text-sm sm:text-base">¡Yo busco, vos ahorrás!</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/mascota-default.png"
+              alt="Mascota de Pisando Ofertas: una caja de zapatillas con zapatillas puestas"
+              width={208}
+              height={213}
+              className="mascota-sticker mt-3 h-auto w-32 -rotate-6 sm:w-44"
+            />
+          </div>
 
-            <div className="relative mx-5 mt-3 aspect-[4/3] overflow-hidden rounded-xl bg-superficie">
-              <ProductImage
-                src={ofertaDestacada.imageUrl}
-                alt={ofertaDestacada.name}
-                priority
-                sizes="(max-width: 1024px) 90vw, 400px"
-                className="object-contain p-4 mix-blend-multiply transition-transform duration-500 ease-[var(--ease-salida)] group-hover:scale-[1.03] motion-reduce:transition-none"
-              />
-              <span className="tag-descuento absolute left-3 top-3 text-base">
-                −{formatearPorcentaje(ofertaDestacada.discount)}
-              </span>
-            </div>
+          {ofertaDestacada && (
+            <Link
+              href={`/producto/${ofertaDestacada.id}`}
+              prefetch={false}
+              className="group relative mt-40 block rotate-[-2deg] rounded-[26px] border-2 border-tinta bg-superficie text-tinta shadow-[0_3px_0_rgba(16,39,42,0.35),0_22px_40px_rgba(0,30,34,0.35)] transition-transform duration-300 ease-[var(--ease-salida)] hover:rotate-0 motion-reduce:transition-none sm:mt-44"
+            >
+              <span className="cinta -top-3 left-8 -rotate-6" aria-hidden="true" />
+              <span className="cinta cinta--clara -top-2 right-10 rotate-[8deg]" aria-hidden="true" />
 
-            <div className="p-5">
-              <p className="text-sm text-muted">{ofertaDestacada.brand}</p>
-              <h2 className="mt-0.5 line-clamp-2 text-lg font-semibold leading-snug tracking-normal text-tinta">
-                {ofertaDestacada.name}
-              </h2>
-              <div className="numeros mt-3 flex flex-wrap items-baseline gap-x-2.5">
-                <p className="text-[1.75rem] font-extrabold leading-none tracking-tight text-tinta">
-                  {formatearPrecio(ofertaDestacada.price)}
-                </p>
-                <p className="text-[0.9375rem] text-muted line-through">
-                  {formatearPrecio(ofertaDestacada.listPrice)}
+              <div className="relative m-3 aspect-[4/3] overflow-hidden rounded-[18px] bg-hundido">
+                <ProductImage
+                  src={ofertaDestacada.imageUrl}
+                  alt={ofertaDestacada.name}
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 440px"
+                  className="object-contain p-4 mix-blend-multiply"
+                />
+                <span className="tag-descuento absolute left-3 top-3 text-xl">
+                  −{formatearPorcentaje(ofertaDestacada.discount)}
+                </span>
+              </div>
+
+              <div className="px-5 pb-5 pt-1">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="titulo-seccion text-lg text-cereza">El descuentazo del día</p>
+                  <StoreLogo storeName={ofertaDestacada.storeName} />
+                </div>
+                <h2 className="mt-1.5 line-clamp-2 text-lg font-semibold leading-snug tracking-normal">
+                  {ofertaDestacada.name}
+                </h2>
+                <div className="numeros mt-3 flex flex-wrap items-baseline gap-x-2.5">
+                  <p className="text-3xl font-black leading-none tracking-tight">
+                    {formatearPrecio(ofertaDestacada.price)}
+                  </p>
+                  <p className="text-[0.9375rem] text-muted line-through">
+                    {formatearPrecio(ofertaDestacada.listPrice)}
+                  </p>
+                </div>
+                <p className="numeros mt-1.5 font-bold text-petroleo">
+                  Ahorrás {formatearPrecio(calcularAhorro(ofertaDestacada))}
                 </p>
               </div>
-              <p className="numeros mt-1.5 text-[0.9375rem] font-semibold text-verde">
-                Ahorrás {formatearPrecio(calcularAhorro(ofertaDestacada))}
-              </p>
-            </div>
-          </Link>
-        )}
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );

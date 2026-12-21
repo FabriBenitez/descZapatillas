@@ -36,7 +36,7 @@ export function ProductDetail({ producto }: ProductDetailProps) {
   return (
     <>
       <article className="grid items-start gap-6 pb-24 sm:pb-0 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] lg:gap-10">
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-linea bg-superficie sm:aspect-[4/3] lg:aspect-square">
+        <div className="relative aspect-square overflow-hidden rounded-[26px] border-2 border-tinta bg-superficie sm:aspect-[4/3] lg:aspect-square">
           <ProductImage
             src={producto.imageUrl}
             alt={producto.name}
@@ -44,7 +44,7 @@ export function ProductDetail({ producto }: ProductDetailProps) {
             sizes="(max-width: 1024px) 100vw, 58vw"
             className="object-contain p-6 mix-blend-multiply sm:p-10"
           />
-          <span className="tag-descuento absolute left-4 top-4 px-2.5 py-1 text-lg">
+          <span className="tag-descuento absolute left-4 top-4 px-3 py-1 text-2xl">
             −{formatearPorcentaje(producto.discount)}
           </span>
         </div>
@@ -54,9 +54,9 @@ export function ProductDetail({ producto }: ProductDetailProps) {
             {producto.brand} · {producto.category}
             {producto.gender ? ` · ${producto.gender}` : ""}
           </p>
-          <h1 className="titulo-seccion mt-2 text-[1.75rem] text-tinta sm:text-4xl">{producto.name}</h1>
+          <h1 className="titulo-seccion mt-2 text-4xl text-tinta sm:text-5xl">{producto.name}</h1>
 
-          <div className="mt-6 border-y border-linea py-5">
+          <div className="relative mt-6 rounded-[22px] border-2 border-tinta bg-superficie p-5">
             <div className="numeros flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <p className="text-[2.5rem] font-extrabold leading-none tracking-tight text-tinta sm:text-5xl">
                 {formatearPrecio(producto.price)}
@@ -71,6 +71,13 @@ export function ProductDetail({ producto }: ProductDetailProps) {
                 ? "Es el precio más bajo que registramos para este modelo."
                 : `El precio más bajo que registramos fue ${formatearPrecio(mejorHistorico)}.`}
             </p>
+            {esPrecioMasBajo && (
+              <div className="pointer-events-none absolute -right-2 -top-10 hidden items-end gap-1 sm:flex">
+                <p className="globo -rotate-3 text-sm">¡Precio récord!</p>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/img/mascota-default.png" alt="" width={80} height={82} className="mascota-sticker h-20 w-20 rotate-6" />
+              </div>
+            )}
           </div>
 
           <div className="mt-6">
@@ -120,7 +127,7 @@ export function ProductDetail({ producto }: ProductDetailProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={registrarClickOferta}
-            className="boton boton--oferta mt-6 h-14 w-full text-base font-bold"
+            className="boton boton--oferta mt-6 h-14 w-full border-tinta text-base font-extrabold"
           >
             {textoCompra}
             <IconoExterno />
@@ -130,7 +137,7 @@ export function ProductDetail({ producto }: ProductDetailProps) {
       </article>
 
       {/* Barra fija inferior en mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-linea bg-superficie px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t-2 border-tinta bg-superficie px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
         <div className="numeros min-w-0">
           <p className="text-xl font-extrabold leading-none tracking-tight text-tinta">
             {formatearPrecio(producto.price)}
@@ -145,7 +152,7 @@ export function ProductDetail({ producto }: ProductDetailProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={registrarClickOferta}
-          className="boton boton--oferta shrink-0 font-bold"
+          className="boton boton--oferta shrink-0 border-tinta font-extrabold"
         >
           {talleSeleccionado ? `Comprar talle ${talleSeleccionado}` : "Ir a la tienda"}
           <IconoExterno />

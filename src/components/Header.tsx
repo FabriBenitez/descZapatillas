@@ -70,7 +70,7 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-linea bg-superficie/95 backdrop-blur-md supports-[backdrop-filter]:bg-superficie/85">
+    <header className="sticky top-0 z-50 border-b-2 border-tinta bg-superficie">
       <div className="contenedor flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
@@ -83,9 +83,9 @@ export function Header({
             alt=""
             width={40}
             height={41}
-            className="h-10 w-10 object-contain"
+            className="h-10 w-10 -rotate-6 object-contain"
           />
-          <span className="titulo-seccion text-[1.0625rem] leading-none text-tinta" translate="no">
+          <span className="titulo-display text-[1.75rem] leading-none text-tinta" translate="no">
             Pisando Ofertas
           </span>
         </Link>
@@ -115,7 +115,7 @@ export function Header({
                   }
                 }}
                 placeholder="Buscá modelo o marca…"
-                className="campo h-10 min-h-10 rounded-full bg-papel pl-9 pr-9 text-[0.9375rem]"
+                className="campo h-10 min-h-10 rounded-full border-2 border-tinta pl-9 pr-9 text-[0.9375rem]"
               />
               {valorBusqueda && (
                 <button
@@ -134,7 +134,7 @@ export function Header({
         <div className="flex items-center gap-1">
           <Link
             href="/comparador"
-            className="hidden h-10 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-tinta transition-colors hover:bg-hundido sm:inline-flex"
+            className="boton boton--primario hidden h-10 min-h-10 border-tinta px-5 sm:inline-flex"
           >
             Catálogo
           </Link>

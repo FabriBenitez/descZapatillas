@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import Link from "next/link";
+import { Ticker } from "@/components/Ticker";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeroSearch } from "@/components/HeroSearch";
@@ -86,26 +87,86 @@ export function ComparadorHome({
           ofertaDestacada={ofertaDestacada}
         />
 
-        <section id="ofertas" aria-labelledby="titulo-destacadas" className="scroll-mt-20 py-10 sm:py-14">
+        <div className="relative z-10">
+          <Ticker
+            frases={[
+              "Zapatillas",
+              "Botines",
+              `${cantidadTiendas} tiendas oficiales`,
+              "Talles confirmados",
+              "Precios de todos los días",
+              `${cantidadMarcas} marcas`,
+            ]}
+          />
+        </div>
+
+        {/* ¿Qué buscás? Dos accesos grandes tipo afiche */}
+        <section aria-labelledby="titulo-categorias" className="pt-16 sm:pt-20">
           <div className="contenedor">
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <h2 id="titulo-categorias" className="titulo-seccion text-4xl text-tinta sm:text-6xl">
+              ¿Qué andás buscando?
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => irConFiltroDirecto("categoria", "Zapatillas")}
+                className="grano group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[26px] border-2 border-tinta bg-petroleo p-6 text-left text-white transition-transform duration-200 ease-[var(--ease-salida)] active:scale-[0.98] sm:min-h-64 sm:p-8"
+              >
+                <span className="titulo-display text-6xl sm:text-8xl">Zapatillas</span>
+                <span className="relative z-10 inline-flex items-center gap-2 font-bold">
+                  Ver ofertas
+                  <span className="sticker border-2 bg-coral px-2 py-0 text-tinta">→</span>
+                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/img/mascota-flecha.png"
+                  alt=""
+                  width={180}
+                  height={184}
+                  className="mascota-sticker absolute -bottom-6 right-4 w-28 rotate-6 transition-transform duration-300 ease-[var(--ease-salida)] group-hover:-translate-y-2 motion-reduce:transition-none sm:w-40"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => irConFiltroDirecto("categoria", "Botines")}
+                className="grano group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[26px] border-2 border-tinta bg-cereza p-6 text-left text-white transition-transform duration-200 ease-[var(--ease-salida)] active:scale-[0.98] sm:min-h-64 sm:p-8"
+              >
+                <span className="titulo-display text-6xl sm:text-8xl">Botines</span>
+                <span className="relative z-10 inline-flex items-center gap-2 font-bold">
+                  Ver ofertas
+                  <span className="sticker border-2 bg-coral px-2 py-0 text-tinta">→</span>
+                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/img/mascota-buscando.png"
+                  alt=""
+                  width={180}
+                  height={185}
+                  className="mascota-sticker absolute -bottom-6 right-4 w-28 -rotate-6 transition-transform duration-300 ease-[var(--ease-salida)] group-hover:-translate-y-2 motion-reduce:transition-none sm:w-40"
+                />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="ofertas" aria-labelledby="titulo-destacadas" className="scroll-mt-20 py-14 sm:py-20">
+          <div className="contenedor">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
               <div>
-                <h2 id="titulo-destacadas" className="titulo-seccion text-2xl text-tinta sm:text-[2rem]">
-                  Los descuentos más grandes de hoy
+                <p className="sticker rotate-2 bg-cereza text-sm text-white">Actualizado hoy</p>
+                <h2 id="titulo-destacadas" className="titulo-seccion mt-3 text-4xl text-tinta sm:text-6xl">
+                  Los descuentos más zarpados
                 </h2>
-                <p className="mt-1.5 text-[0.9375rem] text-muted">
-                  Con stock y talles confirmados en la tienda.
-                </p>
               </div>
               <Link
                 href="/comparador"
-                className="hidden text-[0.9375rem] font-semibold text-tinta underline decoration-linea-fuerte underline-offset-4 transition-colors hover:decoration-tinta sm:inline"
+                className="hidden font-bold text-tinta underline decoration-coral decoration-2 underline-offset-4 sm:inline"
               >
                 Ver las {cantidadProductos.toLocaleString("es-AR")} ofertas
               </Link>
             </div>
 
-            <nav aria-label="Filtros rápidos" className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sin-scrollbar sm:mx-0 sm:flex-wrap sm:px-0">
+            <nav aria-label="Filtros rápidos" className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sin-scrollbar sm:mx-0 sm:flex-wrap sm:px-0">
               {ATAJOS_RAPIDOS.map((atajo) => (
                 <button
                   key={`${atajo.param}-${atajo.val}`}
@@ -121,12 +182,30 @@ export function ComparadorHome({
             <div className="mt-6">
               <ProductList productos={productosDestacados} cantidadPrioritaria={4} />
             </div>
+          </div>
+        </section>
 
-            <div className="mt-10 flex justify-center">
-              <Link href="/comparador" className="boton boton--primario w-full rounded-full px-8 sm:w-auto">
-                Ver las {cantidadProductos.toLocaleString("es-AR")} ofertas
+        {/* Banda final con la mascota */}
+        <section className="grano relative overflow-hidden bg-cereza text-white">
+          <div className="contenedor flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between sm:py-16">
+            <div className="relative z-10">
+              <h2 className="titulo-display text-5xl sm:text-7xl">
+                Hay {cantidadProductos.toLocaleString("es-AR")} ofertas
+                <br />
+                esperándote
+              </h2>
+              <Link href="/comparador" className="boton boton--oferta mt-6 h-13 border-tinta px-8 text-base">
+                Ver todas las ofertas
               </Link>
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/mascota-default.png"
+              alt=""
+              width={220}
+              height={225}
+              className="mascota-sticker w-36 self-end rotate-6 sm:w-52"
+            />
           </div>
         </section>
       </main>

@@ -52,7 +52,7 @@ export function ComparativaTiendas({
                   <StoreLogo storeName={item.storeName} />
                   <span className="text-[0.9375rem] font-semibold text-tinta">{item.storeName}</span>
                   {esLaMasBarata && (
-                    <span className="rounded-md bg-verde-suave px-1.5 py-0.5 text-xs font-semibold text-verde">
+                    <span className="sticker rotate-[-3deg] border-2 bg-coral px-2 py-0 text-xs text-tinta">
                       Mejor precio
                     </span>
                   )}
@@ -83,7 +83,7 @@ export function ComparativaTiendas({
                   href={enlace}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`boton w-full sm:w-auto ${esLaMasBarata ? "boton--oferta" : "boton--borde"}`}
+                  className={`boton w-full sm:w-auto ${esLaMasBarata ? "boton--oferta border-tinta" : "boton--borde"}`}
                 >
                   Ir a {item.storeName}
                 </a>

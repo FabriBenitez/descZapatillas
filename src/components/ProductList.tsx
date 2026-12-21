@@ -69,7 +69,11 @@ export function ProductList({
 
       {cargando ? (
         <div aria-busy="true" aria-live="polite">
-          <span className="sr-only">Cargando ofertas…</span>
+          <div className="mb-5 flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/mascota-buscando.png" alt="" width={64} height={66} className="mascota-sticker h-16 w-16 -rotate-6" />
+            <p className="globo globo--izq text-sm">Buscando ofertas…</p>
+          </div>
           <ProductListSkeleton cantidad={8} vista={vista} />
         </div>
       ) : productos.length > 0 ? (
@@ -87,7 +91,9 @@ export function ProductList({
           </div>
 
           {tieneMas && (
-            <div ref={triggerRef} className="flex justify-center py-8 text-[0.9375rem] text-muted">
+            <div ref={triggerRef} className="flex items-center justify-center gap-3 py-8 text-[0.9375rem] font-semibold text-muted">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/mascota-buscando.png" alt="" width={44} height={45} className="h-11 w-11" />
               Cargando más ofertas…
             </div>
           )}
@@ -100,9 +106,9 @@ export function ProductList({
             alt=""
             width={120}
             height={123}
-            className="h-28 w-28 object-contain"
+            className="mascota-sticker h-28 w-28 object-contain"
           />
-          <p className="titulo-seccion mt-4 text-xl text-tinta">No hay ofertas con estos filtros</p>
+          <p className="titulo-seccion mt-4 text-3xl text-tinta">Nada por acá</p>
           <p className="mt-2 max-w-md text-[0.9375rem] text-muted">{mensajeVacio}</p>
           {alLimpiarFiltros && (
             <button type="button" onClick={alLimpiarFiltros} className="boton boton--primario mt-6 rounded-full">
