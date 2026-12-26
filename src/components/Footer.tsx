@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { EMAIL_CONTACTO } from "@/lib/contacto";
+
 export function Footer() {
   return (
     <footer className="grano border-t-2 border-tinta bg-petroleo-oscuro pb-24 pt-12 text-white sm:pb-12 sm:pt-16">
@@ -39,6 +41,11 @@ export function Footer() {
                 Descuentos de hoy
               </Link>
             </li>
+            <li>
+              <Link href="/privacidad" className="inline-block py-1 transition-colors hover:text-coral">
+                Política de privacidad
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -46,8 +53,8 @@ export function Footer() {
           <p className="font-semibold text-white">Contacto</p>
           <ul className="mt-2 space-y-1 text-white/75">
             <li>
-              <a href="mailto:hola@pisandoofertas.com" className="inline-block break-all py-1 transition-colors hover:text-coral">
-                hola@pisandoofertas.com
+              <a href={`mailto:${EMAIL_CONTACTO}`} className="inline-block break-all py-1 transition-colors hover:text-coral">
+                {EMAIL_CONTACTO}
               </a>
             </li>
             <li>Buenos Aires, Argentina</li>

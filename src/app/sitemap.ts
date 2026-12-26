@@ -23,6 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.9,
     },
+    {
+      url: `${urlSitio}/privacidad`,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     ...productos.map((producto) => ({
       url: `${urlSitio}/producto/${producto.id}`,
       lastModified: new Date(producto.updatedAt),

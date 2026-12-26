@@ -1,5 +1,26 @@
 import type { NextConfig } from "next";
 
+const esDesarrollo = process.env.NODE_ENV === "development";
+
+// Lista de lo único que el navegador puede cargar en la web. Si se suma un servicio
+// externo (métricas, chat, publicidad), hay que agregar su dominio acá o no va a funcionar.
+const politicaDeContenido = [
+  "default-src 'self'",
+  // 'unsafe-inline' es necesario: las páginas son estáticas y Next.js inserta scripts en el HTML
+  `script-src 'self' 'unsafe-inline'${esDesarrollo ? " 'unsafe-eval'" : ""} https://*.contentsquare.net https://app.contentsquare.com https://*.hotjar.com https://www.googletagmanager.com`,
+  "style-src 'self' 'unsafe-inline' https://app.contentsquare.com https://*.hotjar.com",
+  // Las fotos vienen de muchas tiendas y cambian seguido, así que se acepta cualquier origen HTTPS
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data: https://*.hotjar.com https://*.contentsquare.net",
+  `connect-src 'self'${esDesarrollo ? " ws:" : ""} https://*.contentsquare.net https://*.contentsquare.com https://*.hotjar.com https://*.hotjar.io wss://*.hotjar.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com`,
+  "frame-src https://*.hotjar.com https://www.googletagmanager.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
@@ -196,6 +217,10 @@ const nextConfig: NextConfig = {
         // Aplicar estas cabeceras a todas las rutas de la web
         source: "/(.*)",
         headers: [
+          {
+            key: "Content-Security-Policy",
+            value: politicaDeContenido, // Limita qué scripts y servicios externos se pueden cargar
+          },
           {
             key: "X-Content-Type-Options",
             value: "nosniff", // Evita que el navegador intente adivinar el tipo de contenido y prevenga XSS
